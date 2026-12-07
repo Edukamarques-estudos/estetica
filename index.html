@@ -1,0 +1,3387 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="rose-dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Studio Bella Estética • Agendamentos, Orçamentos & Caixa</title>
+  <meta name="theme-color" content="#140e12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta id="metaAppleTitle" name="apple-mobile-web-app-title" content="Studio Bella Estética">
+  <link id="pwaManifestLink" rel="manifest" href="">
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="">
+  <link id="faviconLink" rel="icon" type="image/png" href="">
+  <style>
+    :root, [data-theme="rose-dark"] {
+      --bg: #120d10;
+      --card: #1c1419;
+      --surface-2: #261b22;
+      --surface-3: #33242d;
+      --border: #382731;
+      --border-strong: #4d3644;
+      --text: #fdf2f8;
+      --text-strong: #ffffff;
+      --text-soft: #f5d0fe;
+      --muted: #c4a3b5;
+      --accent: #f472b6;
+      --accent-hover: #ec4899;
+      --accent-soft: rgba(244, 114, 182, 0.16);
+      --accent-border: rgba(244, 114, 182, 0.42);
+      --gold: #fbbf24;
+      --on-accent: #1a0b13;
+      --red: #fb7185;
+      --red-bg: rgba(251, 113, 133, 0.15);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
+    }
+
+    [data-theme="rose-clean"] {
+      --bg: #fff5f8;
+      --card: #ffffff;
+      --surface-2: #fdf2f8;
+      --surface-3: #fce7f3;
+      --border: #fbcfe8;
+      --border-strong: #f9a8d4;
+      --text: #3b0724;
+      --text-strong: #1f0413;
+      --text-soft: #701a45;
+      --muted: #9d5c7c;
+      --accent: #db2777;
+      --accent-hover: #be185d;
+      --accent-soft: rgba(219, 39, 119, 0.12);
+      --accent-border: rgba(219, 39, 119, 0.38);
+      --gold: #d97706;
+      --on-accent: #ffffff;
+      --red: #e11d48;
+      --red-bg: rgba(225, 29, 72, 0.10);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.35);
+      --shadow: 0 3px 12px rgba(131, 24, 67, 0.08);
+    }
+
+    [data-theme="champagne"] {
+      --bg: #14110f;
+      --card: #1f1a17;
+      --surface-2: #2b241f;
+      --surface-3: #382f28;
+      --border: #3d332c;
+      --border-strong: #54463c;
+      --text: #faf6f2;
+      --text-strong: #ffffff;
+      --text-soft: #e7dcd3;
+      --muted: #b5a69a;
+      --accent: #e5b869;
+      --accent-hover: #d4a34e;
+      --accent-soft: rgba(229, 184, 105, 0.16);
+      --accent-border: rgba(229, 184, 105, 0.42);
+      --gold: #e5b869;
+      --on-accent: #1a140e;
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.15);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.15);
+      --amber-border: rgba(251, 191, 36, 0.38);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    body {
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* Header Mobile-First */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 30% 25%, var(--surface-3), var(--bg));
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand h1 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: var(--accent);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .install-btn {
+      background: var(--accent);
+      color: var(--on-accent);
+      border: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px var(--accent-soft);
+    }
+    .install-btn.installed {
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      box-shadow: none;
+    }
+
+    .theme-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .theme-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .notif-wrap { position: relative; }
+
+    .notif-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .notif-badge {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    .notif-dropdown {
+      display: none;
+      position: fixed;
+      top: 62px;
+      right: 12px;
+      left: 12px;
+      max-width: 360px;
+      margin-left: auto;
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      z-index: 120;
+      overflow: hidden;
+    }
+    .notif-dropdown.open { display: block; }
+
+    .notif-header {
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .notif-list {
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .notif-item:hover { background: var(--surface-2); }
+    .notif-item:last-child { border-bottom: none; }
+    .notif-empty {
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .sync-badge {
+      font-size: 0.68rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .sync-ok { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .sync-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 800;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      width: 100%;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 10px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 16px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    input::placeholder { color: var(--muted); opacity: 0.75; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* Chips rápidos de procedimentos */
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .quick-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+    .quick-chip:active {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .quick-chip span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .quick-chip:active span { color: var(--on-accent); }
+
+    /* Grids responsivos */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-end-cidade {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-item-add {
+      display: grid;
+      grid-template-columns: 1fr 72px 110px auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2, .grid-end-cidade {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .grid-item-add {
+        grid-template-columns: 76px 1fr auto;
+        gap: 8px;
+      }
+      .grid-item-add > .form-group:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
+      min-height: 40px;
+    }
+    .btn-primary { background: var(--surface-3); color: var(--text-strong); border: 1px solid var(--border-strong); }
+    .btn-primary:hover { border-color: var(--accent); }
+    .btn-accent { background: var(--accent); color: var(--on-accent); }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border-strong); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid rgba(251,113,133,0.3); }
+    .btn-sm { padding: 6px 10px; font-size: 0.74rem; min-height: 30px; }
+
+    .btn-whatsapp-hero {
+      width: 100%;
+      background: linear-gradient(135deg, #25D366 0%, #16a34a 100%);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 900;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-insta-hero {
+      background: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
+      color: #ffffff;
+      font-weight: 800;
+      border: none;
+      box-shadow: 0 3px 12px rgba(221, 42, 123, 0.32);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    td {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    td.num, th.num { text-align: right; font-weight: 700; }
+
+    /* Totals Box */
+    .total-box {
+      background: var(--surface-2);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .total-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .total-value { font-size: 1.35rem; font-weight: 900; color: var(--accent); white-space: nowrap; }
+
+    /* Financial Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      min-width: 0;
+    }
+    .kpi-title { font-size: 0.67rem; color: var(--muted); text-transform: uppercase; font-weight: 800; }
+    .kpi-val { font-size: 0.98rem; font-weight: 900; margin-top: 4px; word-break: break-word; }
+    .kpi-sub { font-size: 0.63rem; color: var(--muted); margin-top: 2px; }
+    .val-pos { color: var(--accent); }
+    .val-neg { color: var(--red); }
+    .val-profit { color: var(--text-strong); }
+    .val-future { color: var(--amber); }
+
+    .pay-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pay-tag-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pay-tag-del {
+      background: none;
+      border: none;
+      color: var(--red);
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 0 2px;
+    }
+    .pay-chip {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-3);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      margin-top: 3px;
+    }
+    .extrato-resumo-pag {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .resumo-pag-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .badge-status {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .st-orc { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .st-ok { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+
+    /* Agenda Visual Semanal */
+    .agenda-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .agenda-nav button {
+      background: var(--surface-3);
+      color: var(--text-strong);
+      border: 1px solid var(--border-strong);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .agenda-week-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+    }
+    .agenda-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .leg-item { display: flex; align-items: center; gap: 4px; }
+    .leg-box { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    .agenda-grid-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .agenda-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+    .agenda-table th {
+      background: var(--surface-2);
+      color: var(--text-strong);
+      text-align: center;
+      padding: 7px 3px;
+      border: 1px solid var(--border);
+      font-size: 0.68rem;
+    }
+    .agenda-table th.col-hora {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--card);
+      width: 50px;
+    }
+    .agenda-table td {
+      padding: 3px;
+      border: 1px solid var(--border);
+      text-align: center;
+      height: 40px;
+    }
+    .agenda-table td.hora-cell {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--card);
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+    .slot-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 34px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+    .slot-livre {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px dashed var(--accent-border);
+    }
+    .slot-ocupado {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+    .slot-aprovado {
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 900;
+    }
+    .slot-sub {
+      font-size: 0.58rem;
+      font-weight: 700;
+      max-width: 60px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ==================== MODO PRINT (FOLHA ELEGANTE PARA WHATSAPP / INSTAGRAM) ==================== */
+    .print-header { display: none; }
+    .print-actions-bar { display: none; }
+
+    body.print-mode { background: #120d10; padding-bottom: 0; }
+    body.print-mode header,
+    body.print-mode .tabs,
+    body.print-mode .no-print { display: none !important; }
+
+    body.print-mode .container { max-width: 540px; padding: 14px; }
+    body.print-mode .card {
+      border: 2px solid #f472b6;
+      box-shadow: none;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(244, 114, 182, 0.14), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.08), transparent 55%),
+        #181115;
+      color: #fdf2f8;
+      position: relative;
+      overflow: hidden;
+    }
+    body.print-mode input, body.print-mode select {
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+    body.print-mode label { color: #f472b6; font-size: 0.68rem; text-transform: uppercase; }
+    body.print-mode th { color: #f472b6; border-bottom-color: #3d2a35; }
+    body.print-mode td { color: #fdf2f8; border-bottom-color: #2e1f28; }
+    body.print-mode .total-box { background: rgba(244, 114, 182, 0.14); border-color: #f472b6; }
+    body.print-mode .total-label { color: #f5d0fe; }
+    body.print-mode .total-value { color: #f472b6; }
+
+    body.print-mode .print-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #f472b6;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    body.print-mode .print-actions-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media print {
+      header, .tabs, .no-print, .print-actions-bar { display: none !important; }
+      .print-header { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-monogram" id="headerMonogram">SB</div>
+    <div class="brand-text">
+      <h1 id="headerClinicName">Studio Bella Estética</h1>
+      <span id="headerClinicSub">Agendamentos • Orçamentos • Caixa</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="install-btn" id="installAppBtn" onclick="instalarAplicativo()" title="Instalar como App no celular ou computador">
+      <span>📲</span>
+      <span id="installAppLabel">Instalar App</span>
+    </button>
+    <button type="button" class="theme-btn" id="themeToggleBtn" onclick="alternarTema()" title="Trocar paleta de cores">
+      <span class="theme-dot"></span>
+      <span id="themeNameLabel">Rosé</span>
+    </button>
+    <div class="notif-wrap">
+      <button type="button" class="notif-btn" onclick="toggleNotifDropdown(event)" title="Lembretes de Atendimento">
+        <span>🔔</span>
+        <span id="notifCount" class="notif-badge" style="display:none;">0</span>
+      </button>
+      <div id="notifDropdown" class="notif-dropdown" onclick="event.stopPropagation()">
+        <div class="notif-header">
+          <span>Lembretes de Atendimento</span>
+          <button type="button" onclick="limparNotificacoes()" style="background:none;border:none;color:var(--muted);font-size:0.7rem;cursor:pointer;font-weight:700;">Limpar tudo</button>
+        </div>
+        <div id="notifList" class="notif-list"></div>
+      </div>
+    </div>
+    <span id="syncStatus" class="sync-badge sync-warn">Conectando...</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="switchTab('orcamento', this)">Agendar / Orçar</button>
+  <button class="tab-btn" onclick="switchTab('agenda', this)">Agenda & Stories</button>
+  <button class="tab-btn" onclick="switchTab('clientes', this)">Clientes</button>
+  <button class="tab-btn" onclick="switchTab('produtos', this)">Procedimentos</button>
+  <button class="tab-btn" onclick="switchTab('financeiro', this)">Caixa</button>
+  <button class="tab-btn" onclick="switchTab('historico', this)">Histórico</button>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== ABA 1: AGENDAR / ORÇAR ==================== -->
+  <div id="view-orcamento" class="view active">
+    <div class="card">
+      <!-- Cabeçalho exclusivo da Tela de Print -->
+      <div class="print-header">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div id="printMonogram" style="width:50px;height:50px;border-radius:50%;border:2px solid #f472b6;background:#261b22;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:#f472b6;flex-shrink:0;">SB</div>
+          <div>
+            <div id="printClinicName" style="font-size:1.08rem;font-weight:900;color:#f472b6;letter-spacing:0.3px;">STUDIO BELLA ESTÉTICA</div>
+            <div id="printClinicWhats" style="font-size:0.78rem;font-weight:800;color:#ffffff;margin-top:2px;">WhatsApp: (11) 99999-9999</div>
+            <div id="printClinicSlogan" style="font-size:0.7rem;color:#f5d0fe;margin-top:1px;">Realçando a sua beleza natural</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:0.82rem;font-weight:900;color:#ffffff;">ORÇAMENTO</div>
+          <div style="font-size:0.76rem;color:#f472b6;font-weight:800;" id="printDate"></div>
+          <div style="font-size:0.72rem;color:#f5d0fe;" id="printHora"></div>
+        </div>
+      </div>
+
+      <div class="card-title no-print">
+        <span>✨ Novo Atendimento / Orçamento</span>
+        <button class="btn btn-sm btn-outline" onclick="novoOrcamento()">+ Limpar</button>
+      </div>
+
+      <div class="form-group no-print">
+        <label>Cliente Cadastrada (Opcional — preenche automático)</label>
+        <select id="selectClienteCatalogo" onchange="selecionarClienteCatalogo()">
+          <option value="">-- Clique para escolher uma cliente salva --</option>
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Nome da Cliente</label>
+          <input type="text" id="cliNome" placeholder="Ex: Ana Paula">
+        </div>
+        <div class="form-group">
+          <label>WhatsApp / Telefone</label>
+          <input type="tel" id="cliTel" placeholder="(11) 99999-9999">
+        </div>
+      </div>
+
+      <div class="grid-end-cidade no-print">
+        <div class="form-group">
+          <label>Data do Atendimento</label>
+          <input type="date" id="orcData">
+        </div>
+        <div class="form-group">
+          <label>Horário</label>
+          <select id="orcHora"></select>
+        </div>
+      </div>
+
+      <div class="grid-end-cidade">
+        <div class="form-group">
+          <label>Endereço / Bairro (Opcional — p/ atendimento domiciliar)</label>
+          <input type="text" id="cliEnd" placeholder="Ex: Atendimento no Studio ou Rua X, 123">
+        </div>
+        <div class="form-group">
+          <label>Cidade</label>
+          <input type="text" id="cliCidade" placeholder="Ex: São Paulo">
+        </div>
+      </div>
+
+      <!-- Seleção Rápida de Procedimentos -->
+      <div class="no-print" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--border);">
+        <label>Toque rápido nos Procedimentos mais pedidos:</label>
+        <div class="quick-chips" id="quickProcedimentosChips"></div>
+
+        <div class="form-group">
+          <label>Ou escolha na lista completa de Procedimentos</label>
+          <select id="selectProdutoCatalogo" onchange="selecionarProdutoCatalogo()">
+            <option value="">-- Clique para incluir direto --</option>
+          </select>
+        </div>
+
+        <div class="grid-item-add">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Procedimento Avulso / Personalizado</label>
+            <input type="text" id="itemDesc" placeholder="Ex: Pacote 4 Sessões Drenagem">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Sessões</label>
+            <input type="number" id="itemQtd" value="1" min="1">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Valor (R$)</label>
+            <input type="text" inputmode="decimal" class="money-input" id="itemVal" placeholder="0,00">
+          </div>
+          <button class="btn btn-accent" onclick="addItem()">+ Add</button>
+        </div>
+      </div>
+
+      <!-- Tabela de Itens -->
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Procedimento</th>
+              <th style="width:48px;text-align:center;">Qtd</th>
+              <th class="num" style="width:92px;">Subtotal</th>
+              <th class="no-print" style="width:74px;text-align:right;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="orcItensBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Desconto & Obs -->
+      <div class="grid-2 no-print" style="margin-top:10px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Desconto / Cortesia (R$)</label>
+          <input type="text" inputmode="decimal" class="money-input" id="orcDesc" placeholder="0,00" oninput="renderItens()">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Observações / Cuidados (opcional)</label>
+          <input type="text" id="orcObs" placeholder="Ex: Vir sem maquiagem, pele sensível">
+        </div>
+      </div>
+
+      <div id="obsPrintBox" style="display:none;margin-top:10px;font-size:0.8rem;color:#f5d0fe;background:rgba(38,27,34,0.9);padding:8px 10px;border-radius:8px;border-left:3px solid #f472b6;"></div>
+
+      <!-- Total -->
+      <div class="total-box">
+        <div>
+          <div class="total-label">VALOR TOTAL DO ATENDIMENTO</div>
+          <div style="font-size:0.72rem;color:var(--muted);" id="descontoInfo"></div>
+        </div>
+        <div class="total-value" id="orcTotalDisplay">R$ 0,00</div>
+      </div>
+
+      <!-- Barra de ações na Tela de Print -->
+      <div class="print-actions-bar">
+        <button class="btn-whatsapp-hero" onclick="enviarOrcamentoWhatsApp()">
+          <span>📲 Enviar Imagem no WhatsApp da Cliente</span>
+        </button>
+        <div class="grid-2">
+          <button class="btn btn-outline" style="color:#fff;border-color:#6b4c5e;" onclick="togglePrintMode(false)">← Voltar para Edição</button>
+          <button class="btn btn-accent" onclick="window.print()">Salvar PDF / Imprimir</button>
+        </div>
+      </div>
+
+      <!-- Ações Principais -->
+      <div class="no-print" style="margin-top:12px;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn-whatsapp-hero" onclick="togglePrintMode(true)">
+            <span>✨ Gerar Comprovante / Orçamento (WhatsApp)</span>
+          </button>
+          <div class="grid-2">
+            <button class="btn btn-primary" onclick="salvarOrcamento('orcamento')">Salvar Orçamento</button>
+            <button class="btn btn-accent" onclick="salvarOrcamento('concluido')">✓ Confirmar Horário</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABA 2: AGENDA & POST INSTAGRAM ==================== -->
+  <div id="view-agenda" class="view">
+    <div class="card">
+      <div class="card-title">
+        <span>📅 Agenda Semanal</span>
+        <button class="btn btn-sm btn-insta-hero" onclick="gerarPostAgendaInstagram()">📸 Post Horários Livres (Insta / WhatsApp)</button>
+      </div>
+
+      <div class="agenda-nav">
+        <button onclick="mudarSemanaAgenda(-7)">◀ Anterior</button>
+        <div class="agenda-week-title" id="agendaSemanaTitulo">Semana</div>
+        <button onclick="mudarSemanaAgenda(7)">Próxima ▶</button>
+      </div>
+
+      <div class="agenda-legend">
+        <div class="leg-item"><span class="leg-box" style="background:var(--accent-soft);border:1px solid var(--accent);"></span> Livre (toque p/ bloquear)</div>
+        <div class="leg-item"><span class="leg-box" style="background:var(--red-bg);border:1px solid var(--red);"></span> Bloqueado</div>
+        <div class="leg-item"><span class="leg-box" style="background:var(--accent);border:1px solid var(--text-strong);"></span> Agendado</div>
+      </div>
+
+      <div class="agenda-grid-wrap">
+        <table class="agenda-table" id="agendaGridTable"></table>
+      </div>
+      <div style="font-size:0.72rem;color:var(--muted);margin-top:6px;text-align:center;">
+        Toque em <strong>Livre</strong> para fechar o horário ou toque em um horário agendado para abrir os detalhes.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Atendimentos Confirmados na Agenda</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data / Hora</th>
+              <th>Cliente / Procedimento</th>
+              <th class="num">Valor</th>
+            </tr>
+          </thead>
+          <tbody id="agendaAprovadosBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABA CLIENTES ==================== -->
+  <div id="view-clientes" class="view">
+    <div class="card">
+      <div class="card-title">
+        <span id="formClienteTitulo">Cadastrar / Editar Cliente</span>
+        <button class="btn btn-sm btn-outline" onclick="limparFormCliente()">Limpar</button>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Nome da Cliente</label>
+          <input type="text" id="cadCliNome" placeholder="Ex: Juliana Costa">
+        </div>
+        <div class="form-group">
+          <label>WhatsApp / Telefone</label>
+          <input type="tel" id="cadCliTel" placeholder="(11) 99999-9999">
+        </div>
+      </div>
+      <div class="grid-end-cidade">
+        <div class="form-group">
+          <label>Endereço / Bairro</label>
+          <input type="text" id="cadCliEnd" placeholder="Ex: Jardim das Flores, 45">
+        </div>
+        <div class="form-group">
+          <label>Cidade</label>
+          <input type="text" id="cadCliCidade" placeholder="Ex: São Paulo">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Ficha / Observações da Cliente (Alergias, tipo de pele, preferências)</label>
+        <input type="text" id="cadCliObs" placeholder="Ex: Pele mista, alergia a ácido glicólico, prefere manhã">
+      </div>
+      <button class="btn btn-accent" style="width:100%;" id="btnSalvarCliente" onclick="salvarClienteManual()">+ Salvar Cliente</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Minhas Clientes (<span id="totalClientesCount">0</span>)</span>
+      </div>
+      <div class="form-group">
+        <input type="text" id="buscaClienteInput" placeholder="Buscar por nome, telefone ou anotação..." oninput="renderClientes()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente / Ficha</th>
+              <th>Local</th>
+              <th style="text-align:center;width:54px;">Sessões</th>
+              <th style="width:105px;text-align:right;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="clientesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABA PROCEDIMENTOS ==================== -->
+  <div id="view-produtos" class="view">
+    <div class="card">
+      <div class="card-title">Cadastrar Novo Procedimento / Pacote</div>
+      <div class="form-group">
+        <label>Nome do Procedimento</label>
+        <input type="text" id="cadProdNome" placeholder="Ex: Limpeza de Pele Profunda">
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Valor Cobrado (R$)</label>
+          <input type="text" inputmode="decimal" class="money-input" id="cadProdVal" placeholder="0,00">
+        </div>
+        <div class="form-group">
+          <label>Custo de Produtos (R$)</label>
+          <input type="text" inputmode="decimal" class="money-input" id="cadProdCusto" placeholder="0,00">
+        </div>
+      </div>
+      <button class="btn btn-accent" style="width:100%;" onclick="cadastrarProduto()">+ Salvar Procedimento</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tabela de Procedimentos</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Procedimento</th>
+              <th class="num" style="width:82px;">Valor</th>
+              <th class="num" style="width:82px;">Custo</th>
+              <th class="num" style="width:82px;">Lucro</th>
+              <th style="width:74px;text-align:right;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="prodTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABA CAIXA ==================== -->
+  <div id="view-financeiro" class="view">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-title">Recebidos (+)</div>
+        <div class="kpi-val val-pos" id="kpiReceita">R$ 0,00</div>
+        <div class="kpi-sub">Sessões pagas</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Produtos / Saídas (-)</div>
+        <div class="kpi-val val-neg" id="kpiDespesa">R$ 0,00</div>
+        <div class="kpi-sub">Despesas pagas</div>
+      </div>
+      <div class="kpi" style="border-color:var(--accent-border);">
+        <div class="kpi-title">Caixa (Em Mãos)</div>
+        <div class="kpi-val val-profit" id="kpiLucro">R$ 0,00</div>
+        <div class="kpi-sub">Saldo disponível</div>
+      </div>
+      <div class="kpi" style="border-color:var(--amber-border);">
+        <div class="kpi-title">A Receber</div>
+        <div class="kpi-val val-future" id="kpiFuturos">R$ 0,00</div>
+        <div class="kpi-sub">Agendados não pagos</div>
+      </div>
+    </div>
+
+    <div class="card" id="cardFuturos" style="border-color:var(--amber-border);">
+      <div class="card-title" style="color:var(--amber);">
+        <span>Valores a Receber (<span id="futurosCount">0</span>)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Cliente / Procedimento</th>
+              <th class="num">Valor</th>
+              <th style="width:84px;text-align:right;">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="futurosTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Compra de Dermocosméticos & Materiais</span>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Produto / Material Comprado</label>
+          <input type="text" id="finDesc" placeholder="Ex: Sérum Vitamina C, Máscara Calmante, Luvas">
+        </div>
+        <div class="form-group">
+          <label>Valor Pago (R$)</label>
+          <input type="text" inputmode="decimal" class="money-input" id="finValor" placeholder="0,00">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Forma de Pagamento</label>
+          <select id="finFormaPag"></select>
+        </div>
+        <div class="form-group">
+          <label>Data da Compra</label>
+          <input type="date" id="finData">
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="registrarCompraMercadoria()">+ Registrar Saída / Compra</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Formas de Pagamento / Recebimento</span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input type="text" id="novaFormaPagInput" placeholder="Ex: Pix, Cartão Crédito 2x, Dinheiro, Link...">
+        <button class="btn btn-accent" style="white-space:nowrap;" onclick="adicionarFormaPagamento()">+ Adicionar</button>
+      </div>
+      <div class="pay-tag-list" id="listaFormasPagamentoChips"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Extrato do Caixa</span>
+        <button class="btn btn-sm btn-outline" onclick="limparFiltrosExtrato()">Limpar Filtros</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Data Inicial</label>
+          <input type="date" id="filtroDataIni" onchange="renderFinanceiro()">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Data Final</label>
+          <input type="date" id="filtroDataFim" onchange="renderFinanceiro()">
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Tipo de Movimentação</label>
+          <select id="filtroTipoCaixa" onchange="renderFinanceiro()">
+            <option value="todos">Todos (Entradas e Saídas)</option>
+            <option value="receita">Somente Recebimentos (+)</option>
+            <option value="despesa">Somente Compras/Saídas (-)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Forma de Pagamento</label>
+          <select id="filtroFormaPag" onchange="renderFinanceiro()"></select>
+        </div>
+      </div>
+
+      <div class="extrato-resumo-pag" id="resumoPorFormaPag"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Histórico / Forma</th>
+              <th class="num">Valor</th>
+              <th style="width:36px;"></th>
+            </tr>
+          </thead>
+          <tbody id="finTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABA HISTÓRICO ==================== -->
+  <div id="view-historico" class="view">
+    <div class="card">
+      <div class="card-title">Orçamentos & Atendimentos Salvos</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data / Cliente</th>
+              <th>Status</th>
+              <th class="num">Total</th>
+              <th style="width:130px;text-align:right;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="histTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // =========================================================================
+  // 1. PERSONALIZAÇÃO DA CLIENTE (ALTERE APENAS ESTES DADOS QUANDO ELA ENVIAR)
+  // =========================================================================
+  const CONFIG_CLINICA = {
+    nome: "Studio Bella Estética",
+    sigla: "SB",
+    slogan: "Realçando a sua beleza natural",
+    whatsapp: "(11) 99999-9999",
+    instagram: "@studiobellaestetica",
+    temaInicial: "rose-dark", // Opções: "rose-dark", "rose-clean", "champagne"
+    horarios: [
+      "08:00", "09:00", "10:00", "11:00",
+      "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"
+    ],
+    procedimentosIniciais: [
+      { desc: "Limpeza de Pele Profunda", val: 140, custo: 20 },
+      { desc: "Drenagem Linfática", val: 110, custo: 10 },
+      { desc: "Massagem Modeladora", val: 120, custo: 12 },
+      { desc: "Design de Sobrancelhas", val: 55, custo: 5 },
+      { desc: "Design + Henna", val: 70, custo: 8 },
+      { desc: "Revitalização Facial", val: 130, custo: 18 },
+      { desc: "Peeling de Diamante", val: 150, custo: 22 },
+      { desc: "Spa dos Lábios (Hidragloss)", val: 120, custo: 15 }
+    ],
+    // Cole abaixo a URL do novo projeto Firebase criado exclusivamente para esta cliente:
+    firebaseUrl: "https://SEU-PROJETO-ESTETICA-default-rtdb.firebaseio.com",
+    firebaseNode: "clinica_estetica_unica"
+  };
+
+  // Aplica identidade da clínica na interface imediatamente
+  (function aplicarIdentidadeClinica() {
+    document.title = `${CONFIG_CLINICA.nome} • Agendamentos, Orçamentos & Caixa`;
+    document.getElementById('headerMonogram').textContent = CONFIG_CLINICA.sigla;
+    document.getElementById('headerClinicName').textContent = CONFIG_CLINICA.nome;
+    document.getElementById('headerClinicSub').textContent = CONFIG_CLINICA.slogan;
+    document.getElementById('printMonogram').textContent = CONFIG_CLINICA.sigla;
+    document.getElementById('printClinicName').textContent = CONFIG_CLINICA.nome.toUpperCase();
+    document.getElementById('printClinicWhats').textContent = `WhatsApp: ${CONFIG_CLINICA.whatsapp}`;
+    document.getElementById('printClinicSlogan').textContent = CONFIG_CLINICA.slogan;
+    const metaApple = document.getElementById('metaAppleTitle');
+    if (metaApple) metaApple.setAttribute('content', CONFIG_CLINICA.nome);
+
+    const selHora = document.getElementById('orcHora');
+    selHora.innerHTML = CONFIG_CLINICA.horarios.map((h, i) =>
+      `<option value="${h}" ${i === 1 ? 'selected' : ''}>${h}</option>`
+    ).join('');
+  })();
+
+  // ==================== PWA: ÍCONES PNG REAIS + MANIFESTO + SERVICE WORKER (MODO APP NATIVO) ====================
+  let deferredInstallPrompt = null;
+
+  function gerarIconePngDataUrl(size) {
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#120d10';
+    ctx.fillRect(0, 0, size, size);
+
+    const cx = size / 2;
+    const cy = size / 2;
+    const r = size * 0.43;
+
+    const grad = ctx.createRadialGradient(cx, cy - r * 0.25, r * 0.1, cx, cy, r);
+    grad.addColorStop(0, '#33242d');
+    grad.addColorStop(1, '#120d10');
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.lineWidth = Math.max(4, size * 0.036);
+    ctx.strokeStyle = '#f472b6';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.86, 0, Math.PI * 2);
+    ctx.lineWidth = Math.max(1, size * 0.006);
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#f472b6';
+    ctx.font = `bold ${Math.round(r * 0.65)}px Georgia, serif`;
+    ctx.fillText(CONFIG_CLINICA.sigla, cx, cy - r * 0.05);
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = `700 ${Math.round(r * 0.16)}px -apple-system, sans-serif`;
+    ctx.fillText('ESTÉTICA', cx, cy + r * 0.48);
+
+    return c.toDataURL('image/png');
+  }
+
+  (function configurarManifestoPWA() {
+    const icon192 = gerarIconePngDataUrl(192);
+    const icon512 = gerarIconePngDataUrl(512);
+
+    const appleIcon = document.getElementById('appleTouchIcon');
+    if (appleIcon) appleIcon.href = icon192;
+
+    const favIcon = document.getElementById('faviconLink');
+    if (favIcon) favIcon.href = icon192;
+
+    const startUrl = window.location.href.split('#')[0];
+    const scopeUrl = startUrl.substring(0, startUrl.lastIndexOf('/') + 1);
+
+    const manifestObj = {
+      id: startUrl,
+      name: CONFIG_CLINICA.nome,
+      short_name: CONFIG_CLINICA.nome,
+      description: `Agendamentos, Orçamentos e Caixa - ${CONFIG_CLINICA.nome}`,
+      start_url: startUrl,
+      scope: scopeUrl,
+      display: 'standalone',
+      display_override: ['standalone', 'fullscreen'],
+      background_color: '#120d10',
+      theme_color: '#120d10',
+      orientation: 'portrait',
+      categories: ['business', 'lifestyle'],
+      icons: [
+        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ]
+    };
+
+    try {
+      const jsonStr = JSON.stringify(manifestObj);
+      const manifestDataUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(jsonStr);
+      const linkEl = document.getElementById('pwaManifestLink');
+      if (linkEl) linkEl.href = manifestDataUrl;
+    } catch (e) {}
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      const swCode = `
+        const CACHE_NAME = 'estetica-pwa-v1';
+        self.addEventListener('install', (event) => { self.skipWaiting(); });
+        self.addEventListener('activate', (event) => { event.waitUntil(self.clients.claim()); });
+        self.addEventListener('fetch', (event) => {
+          event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+        });
+      `;
+      const swDataUrl = 'data:application/javascript;charset=utf-8,' + encodeURIComponent(swCode);
+      navigator.serviceWorker.register(swDataUrl).catch(() => {});
+    }
+  })();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById('installAppBtn');
+    const lbl = document.getElementById('installAppLabel');
+    if (btn && lbl) {
+      btn.classList.remove('installed');
+      lbl.textContent = 'Instalar App';
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    const btn = document.getElementById('installAppBtn');
+    const lbl = document.getElementById('installAppLabel');
+    if (btn && lbl) {
+      btn.classList.add('installed');
+      lbl.textContent = 'App Instalado';
+    }
+  });
+
+  (function verificarModoStandalone() {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      const btn = document.getElementById('installAppBtn');
+      const lbl = document.getElementById('installAppLabel');
+      if (btn && lbl) {
+        btn.classList.add('installed');
+        lbl.textContent = 'App Ativo';
+      }
+    }
+  })();
+
+  async function instalarAplicativo() {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      alert(`O aplicativo ${CONFIG_CLINICA.nome} já está instalado e rodando em tela cheia!`);
+      return;
+    }
+
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') deferredInstallPrompt = null;
+      return;
+    }
+
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isIOS) {
+      alert('Para instalar como Aplicativo no iPhone/iPad:\n\n1. Abra este link no navegador Safari.\n2. Toque no ícone Compartilhar (quadrado com seta para cima).\n3. Toque em "Adicionar à Tela de Início".');
+    } else {
+      alert('Para instalar como Aplicativo (sem barra do navegador):\n\n1. Abra este link no Google Chrome ou Edge.\n2. Toque no menu (⋮) no canto superior direito.\n3. Selecione "Instalar aplicativo" (no computador, o ícone de instalação também aparece na barra de endereço).');
+    }
+  }
+
+  // ==================== TEMAS FEMININOS ====================
+  const TEMAS_DISPONIVEIS = [
+    {
+      id: 'rose-dark',
+      nome: 'Rosé',
+      canvas: {
+        bg: '#120d10',
+        headerBg: '#1c1419',
+        cardBg: '#1c1419',
+        rowAlt: '#241920',
+        tableHeader: '#2b1e26',
+        border: '#45303d',
+        accent: '#f472b6',
+        gold: '#fbbf24',
+        accentSoft: 'rgba(244, 114, 182, 0.18)',
+        textStrong: '#ffffff',
+        textSoft: '#f5d0fe',
+        muted: '#c4a3b5',
+        occupiedBg: 'rgba(251, 113, 133, 0.18)',
+        occupiedText: '#fda4af'
+      }
+    },
+    {
+      id: 'rose-clean',
+      nome: 'Claro',
+      canvas: {
+        bg: '#fff5f8',
+        headerBg: '#ffffff',
+        cardBg: '#ffffff',
+        rowAlt: '#fdf2f8',
+        tableHeader: '#fce7f3',
+        border: '#f9a8d4',
+        accent: '#db2777',
+        gold: '#d97706',
+        accentSoft: 'rgba(219, 39, 119, 0.14)',
+        textStrong: '#1f0413',
+        textSoft: '#701a45',
+        muted: '#9d5c7c',
+        occupiedBg: 'rgba(225, 29, 72, 0.12)',
+        occupiedText: '#be185d'
+      }
+    },
+    {
+      id: 'champagne',
+      nome: 'Dourado',
+      canvas: {
+        bg: '#14110f',
+        headerBg: '#1f1a17',
+        cardBg: '#1f1a17',
+        rowAlt: '#26201c',
+        tableHeader: '#302823',
+        border: '#4d4037',
+        accent: '#e5b869',
+        gold: '#e5b869',
+        accentSoft: 'rgba(229, 184, 105, 0.18)',
+        textStrong: '#ffffff',
+        textSoft: '#e7dcd3',
+        muted: '#b5a69a',
+        occupiedBg: 'rgba(248, 113, 113, 0.20)',
+        occupiedText: '#fca5a5'
+      }
+    }
+  ];
+
+  let temaAtualIdx = 0;
+
+  function aplicarTema(idx) {
+    temaAtualIdx = ((idx % TEMAS_DISPONIVEIS.length) + TEMAS_DISPONIVEIS.length) % TEMAS_DISPONIVEIS.length;
+    const tema = TEMAS_DISPONIVEIS[temaAtualIdx];
+    document.documentElement.setAttribute('data-theme', tema.id);
+    const labelEl = document.getElementById('themeNameLabel');
+    if (labelEl) labelEl.textContent = tema.nome;
+    localStorage.setItem('estetica_theme', tema.id);
+  }
+
+  function alternarTema() {
+    aplicarTema(temaAtualIdx + 1);
+  }
+
+  function getTemaCanvas() {
+    return TEMAS_DISPONIVEIS[temaAtualIdx].canvas;
+  }
+
+  (function initTemaSalvo() {
+    const salvo = localStorage.getItem('estetica_theme') || CONFIG_CLINICA.temaInicial;
+    const foundIdx = TEMAS_DISPONIVEIS.findIndex(t => t.id === salvo);
+    aplicarTema(foundIdx >= 0 ? foundIdx : 0);
+  })();
+
+  // ==================== DADOS PADRÃO & ESTADO ====================
+  const FORMAS_PAGAMENTO_PADRAO = [
+    'Pix',
+    'Cartão de Crédito',
+    'Cartão de Débito',
+    'Dinheiro',
+    'Link de Pagamento'
+  ];
+
+  const HORARIOS_AGENDA = CONFIG_CLINICA.horarios;
+  const DIAS_SEMANA_CURTO = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+  let itensOrcamento = [];
+  let editandoId = null;
+  let agendaInicioSemana = getSegundaDaSemana(new Date());
+  let dbData = {
+    orcamentos: {},
+    lancamentos: {},
+    atalhos: [...CONFIG_CLINICA.procedimentosIniciais],
+    clientes: {},
+    bloqueiosAgenda: {},
+    notificacoes: [],
+    formasPagamento: [...FORMAS_PAGAMENTO_PADRAO]
+  };
+
+  function toggleNotifDropdown(e) {
+    if (e) e.stopPropagation();
+    document.getElementById('notifDropdown').classList.toggle('open');
+  }
+
+  document.addEventListener('click', () => {
+    const dd = document.getElementById('notifDropdown');
+    if (dd) dd.classList.remove('open');
+  });
+
+  function renderNotificacoes() {
+    const lista = Array.isArray(dbData.notificacoes) ? dbData.notificacoes : [];
+    const badge = document.getElementById('notifCount');
+    const listEl = document.getElementById('notifList');
+    if (!badge || !listEl) return;
+
+    if (lista.length > 0) {
+      badge.textContent = lista.length;
+      badge.style.display = 'inline-block';
+    } else {
+      badge.style.display = 'none';
+    }
+
+    if (lista.length === 0) {
+      listEl.innerHTML = '<div class="notif-empty">Nenhum lembrete no momento.</div>';
+      return;
+    }
+
+    listEl.innerHTML = lista.map((n, idx) => {
+      const isLembrete = n.tipo === 'lembrete';
+      const titulo = isLembrete ? `⏰ ${n.titulo || 'Atendimento Próximo'}` : '✨ Horário Confirmado';
+      const corTitulo = isLembrete ? 'var(--amber)' : 'var(--accent)';
+      return `
+        <div class="notif-item" onclick="abrirNotificacao(${idx})">
+          <div style="font-weight:800;color:${corTitulo};">${titulo}</div>
+          <div style="font-weight:700;margin-top:2px;color:var(--text-strong);">${n.nome} • ${fmtMoeda(n.total)}</div>
+          <div style="font-size:0.7rem;color:var(--muted);margin-top:1px;">Data: ${fmtDataBR(n.data)} às ${n.hora || '09:00'}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function abrirNotificacao(idx) {
+    const lista = Array.isArray(dbData.notificacoes) ? dbData.notificacoes : [];
+    const item = lista[idx];
+    document.getElementById('notifDropdown').classList.remove('open');
+    if (!item) return;
+    dbData.notificacoes.splice(idx, 1);
+    renderNotificacoes();
+    await syncSave();
+    if (dbData.orcamentos && dbData.orcamentos[item.orcId]) {
+      carregarOrcamento(item.orcId);
+    }
+  }
+
+  async function limparNotificacoes() {
+    dbData.notificacoes = [];
+    renderNotificacoes();
+    await syncSave();
+  }
+
+  function registrarNotificacaoAprovacao(orc) {
+    if (!Array.isArray(dbData.notificacoes)) dbData.notificacoes = [];
+    dbData.notificacoes = dbData.notificacoes.filter(n => !(n.orcId === orc.id && n.tipo !== 'lembrete'));
+    dbData.notificacoes.unshift({
+      tipo: 'aprovacao',
+      orcId: orc.id,
+      nome: orc.nome,
+      data: orc.data,
+      hora: orc.hora || '09:00',
+      total: orc.total,
+      createdAt: Date.now()
+    });
+    renderNotificacoes();
+    verificarLembretesAgendados(false);
+  }
+
+  function getLembretesVistos() {
+    try { return JSON.parse(localStorage.getItem('estetica_lembretes_vistos') || '{}'); } catch (e) { return {}; }
+  }
+
+  function salvarLembreteVisto(chave) {
+    const vistos = getLembretesVistos();
+    vistos[chave] = Date.now();
+    localStorage.setItem('estetica_lembretes_vistos', JSON.stringify(vistos));
+  }
+
+  async function verificarLembretesAgendados(salvarNoBanco = true) {
+    if (!dbData.orcamentos) return;
+    if (!Array.isArray(dbData.notificacoes)) dbData.notificacoes = [];
+
+    const agora = new Date();
+    const vistos = getLembretesVistos();
+    let adicionou = false;
+
+    const estagios = [
+      { id: '24h', maxMin: 24 * 60, minMin: 120, label: 'Sessão em menos de 24h' },
+      { id: '2h',  maxMin: 120,     minMin: 30,  label: 'Sessão em menos de 2h' },
+      { id: '30m', maxMin: 30,      minMin: -15, label: 'Cliente chegando agora!' }
+    ];
+
+    Object.values(dbData.orcamentos).forEach(o => {
+      if (o.status !== 'concluido' || !o.data) return;
+      const [y, m, d] = o.data.split('-').map(Number);
+      const [hh, mm] = (o.hora || '09:00').split(':').map(Number);
+      const dataServico = new Date(y, m - 1, d, hh || 9, mm || 0, 0);
+      const diffMin = (dataServico.getTime() - agora.getTime()) / 60000;
+
+      if (diffMin < -15 || diffMin > 24 * 60) return;
+      const estagio = estagios.find(e => diffMin <= e.maxMin && diffMin > e.minMin);
+      if (!estagio) return;
+
+      const chaveUnica = `${o.id}_${o.data}_${o.hora || '09:00'}_${estagio.id}`;
+      if (vistos[chaveUnica]) return;
+
+      salvarLembreteVisto(chaveUnica);
+      dbData.notificacoes = dbData.notificacoes.filter(n => !(n.orcId === o.id && n.tipo === 'lembrete'));
+
+      let tempoTexto = estagio.label;
+      if (diffMin >= 60) {
+        const horasRest = Math.round(diffMin / 60);
+        tempoTexto = horasRest === 1 ? 'Falta 1 hora para a sessão' : `Faltam ${horasRest}h para a sessão`;
+      } else if (diffMin > 1) {
+        tempoTexto = `Faltam ${Math.ceil(diffMin)} min para a sessão`;
+      } else {
+        tempoTexto = 'Atendimento agendado para agora!';
+      }
+
+      dbData.notificacoes.unshift({
+        tipo: 'lembrete',
+        chaveLembrete: chaveUnica,
+        titulo: tempoTexto,
+        orcId: o.id,
+        nome: o.nome,
+        data: o.data,
+        hora: o.hora || '09:00',
+        total: o.total,
+        createdAt: Date.now()
+      });
+      adicionou = true;
+    });
+
+    if (adicionou) {
+      renderNotificacoes();
+      if (salvarNoBanco) await syncSave();
+    }
+  }
+
+  function getSegundaDaSemana(d) {
+    const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const day = dt.getDay();
+    const diff = dt.getDate() - day + (day === 0 ? -6 : 1);
+    dt.setDate(diff);
+    return dt;
+  }
+
+  function toISODate(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  const hojeISO = () => toISODate(new Date());
+  const primeiroDiaMesISO = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+  };
+
+  document.getElementById('orcData').value = hojeISO();
+  document.getElementById('finData').value = hojeISO();
+  document.getElementById('filtroDataIni').value = primeiroDiaMesISO();
+  document.getElementById('filtroDataFim').value = hojeISO();
+
+  const fmtMoeda = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const fmtDecimalBR = (v) => Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function parseMoedaBR(str) {
+    if (typeof str === 'number') return isNaN(str) ? 0 : str;
+    if (!str) return 0;
+    let s = String(str).replace(/[^0-9,.-]/g, '').trim();
+    if (!s) return 0;
+    if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+    else if (s.includes(',')) s = s.replace(',', '.');
+    const n = parseFloat(s);
+    return isNaN(n) ? 0 : n;
+  }
+  function bindMoneyInputs() {
+    document.querySelectorAll('.money-input').forEach(el => {
+      if (el.dataset.moneyBound) return;
+      el.dataset.moneyBound = '1';
+      el.addEventListener('blur', () => {
+        if (el.value.trim() === '') return;
+        el.value = fmtDecimalBR(parseMoedaBR(el.value));
+        if (el.id === 'orcDesc') renderItens();
+      });
+    });
+  }
+  const fmtDataBR = (iso) => {
+    if (!iso) return '--/--';
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y.slice(2)}`;
+  };
+
+  // ==================== AGENDA VISUAL & BLOQUEIOS ====================
+  function getDiasSemanaAtual() {
+    const dias = [];
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(agendaInicioSemana);
+      dt.setDate(agendaInicioSemana.getDate() + i);
+      dias.push(dt);
+    }
+    return dias;
+  }
+
+  function mudarSemanaAgenda(deltaDias) {
+    agendaInicioSemana.setDate(agendaInicioSemana.getDate() + deltaDias);
+    renderAgenda();
+  }
+
+  function getAprovadosMap() {
+    const map = {};
+    Object.values(dbData.orcamentos || {}).forEach(o => {
+      if (o.status === 'concluido' && o.data) {
+        const hora = o.hora || '09:00';
+        map[`${o.data}_${hora}`] = o;
+      }
+    });
+    return map;
+  }
+
+  async function toggleBloqueioAgenda(key) {
+    if (!dbData.bloqueiosAgenda) dbData.bloqueiosAgenda = {};
+    if (dbData.bloqueiosAgenda[key]) delete dbData.bloqueiosAgenda[key];
+    else dbData.bloqueiosAgenda[key] = true;
+    renderAgenda();
+    await syncSave();
+  }
+
+  function renderAgenda() {
+    const dias = getDiasSemanaAtual();
+    const aprovadosMap = getAprovadosMap();
+    const bloqueios = dbData.bloqueiosAgenda || {};
+
+    const iniStr = fmtDataBR(toISODate(dias[0]));
+    const fimStr = fmtDataBR(toISODate(dias[dias.length - 1]));
+    document.getElementById('agendaSemanaTitulo').textContent = `${iniStr} a ${fimStr}`;
+
+    const tbl = document.getElementById('agendaGridTable');
+    let html = `<thead><tr><th class="col-hora">Hora</th>`;
+    dias.forEach(d => {
+      const diaNome = DIAS_SEMANA_CURTO[d.getDay()];
+      const diaNum = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+      html += `<th>${diaNome}<br><span style="font-weight:700;color:var(--accent);">${diaNum}</span></th>`;
+    });
+    html += `</tr></thead><tbody>`;
+
+    HORARIOS_AGENDA.forEach(hora => {
+      html += `<tr><td class="hora-cell">${hora}</td>`;
+      dias.forEach(d => {
+        const iso = toISODate(d);
+        const key = `${iso}_${hora}`;
+        const aprovado = aprovadosMap[key];
+        const bloqueado = bloqueios[key];
+
+        if (aprovado) {
+          html += `<td>
+            <button type="button" class="slot-btn slot-aprovado" onclick="carregarOrcamento('${aprovado.id}')" title="Agendado: ${aprovado.nome}">
+              <span>✓ Agend.</span>
+              <span class="slot-sub">${aprovado.nome}</span>
+            </button>
+          </td>`;
+        } else if (bloqueado) {
+          html += `<td>
+            <button type="button" class="slot-btn slot-ocupado" onclick="toggleBloqueioAgenda('${key}')">
+              <span>Fechado</span>
+            </button>
+          </td>`;
+        } else {
+          html += `<td>
+            <button type="button" class="slot-btn slot-livre" onclick="toggleBloqueioAgenda('${key}')">
+              <span>Livre</span>
+            </button>
+          </td>`;
+        }
+      });
+      html += `</tr>`;
+    });
+    html += `</tbody>`;
+    tbl.innerHTML = html;
+
+    const tbody = document.getElementById('agendaAprovadosBody');
+    const listaAprovados = Object.values(dbData.orcamentos || {})
+      .filter(o => o.status === 'concluido')
+      .sort((a, b) => `${a.data}_${a.hora || '09:00'}`.localeCompare(`${b.data}_${b.hora || '09:00'}`));
+
+    if (listaAprovados.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:14px;">Nenhum atendimento agendado ainda.</td></tr>';
+    } else {
+      tbody.innerHTML = listaAprovados.map(o => `
+        <tr onclick="carregarOrcamento('${o.id}')" style="cursor:pointer;">
+          <td style="white-space:nowrap;"><strong>${fmtDataBR(o.data)}</strong><br><span style="font-size:0.75rem;color:var(--accent);font-weight:800;">${o.hora || '09:00'}</span></td>
+          <td>
+            <strong>${o.nome}</strong>
+            <span style="font-size:0.74rem;color:var(--muted);display:block;margin-top:2px;">${(o.itens || []).map(i => i.desc).join(', ')}</span>
+          </td>
+          <td class="num">${fmtMoeda(o.total)}</td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  // ==================== GERAR POST DE HORÁRIOS LIVRES PARA INSTAGRAM STORIES / WHATSAPP ====================
+  function drawMonogramBadge(ctx, cx, cy, r, accent, bg) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = accent;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.85, 0, Math.PI * 2);
+    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = accent;
+    ctx.font = `bold ${Math.round(r * 0.62)}px Georgia, serif`;
+    ctx.fillText(CONFIG_CLINICA.sigla, cx, cy + 1);
+    ctx.restore();
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function gerarPostAgendaInstagram() {
+    const dias = getDiasSemanaAtual();
+    const aprovadosMap = getAprovadosMap();
+    const bloqueios = dbData.bloqueiosAgenda || {};
+    const tc = getTemaCanvas();
+
+    const scale = 2;
+    const width = 540; // Proporção vertical ideal para Stories / WhatsApp
+    const pad = 24;
+    const innerW = width - pad * 2;
+    const headerH = 126;
+    const dayCardH = 74;
+    const gap = 10;
+    const height = pad + headerH + 22 + (dias.length * (dayCardH + gap)) + 64;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    // Fundo elegante com brilho suave
+    ctx.fillStyle = tc.bg;
+    ctx.fillRect(0, 0, width, height);
+
+    const glow = ctx.createRadialGradient(width * 0.8, 80, 20, width * 0.8, 80, 340);
+    glow.addColorStop(0, tc.accentSoft);
+    glow.addColorStop(1, 'transparent');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, width, height);
+
+    // Moldura externa delicada
+    roundRect(ctx, 12, 12, width - 24, height - 24, 20);
+    ctx.strokeStyle = tc.border;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Cabeçalho da Clínica
+    drawMonogramBadge(ctx, width / 2, pad + 32, 28, tc.accent, tc.cardBg);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = tc.accent;
+    ctx.font = '800 21px Georgia, serif';
+    ctx.fillText(CONFIG_CLINICA.nome.toUpperCase(), width / 2, pad + 82);
+
+    const iniStr = fmtDataBR(toISODate(dias[0]));
+    const fimStr = fmtDataBR(toISODate(dias[dias.length - 1]));
+    ctx.fillStyle = tc.textStrong;
+    ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(`HORÁRIOS DISPONÍVEIS • ${iniStr} a ${fimStr}`, width / 2, pad + 106);
+
+    let y = pad + headerH + 16;
+
+    dias.forEach(d => {
+      const iso = toISODate(d);
+      const diaNome = DIAS_SEMANA_CURTO[d.getDay()].toUpperCase();
+      const diaNum = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+
+      const livres = HORARIOS_AGENDA.filter(h => !aprovadosMap[`${iso}_${h}`] && !bloqueios[`${iso}_${h}`]);
+
+      roundRect(ctx, pad, y, innerW, dayCardH, 12);
+      ctx.fillStyle = tc.cardBg;
+      ctx.fill();
+      ctx.strokeStyle = livres.length > 0 ? tc.border : 'transparent';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Coluna do Dia
+      ctx.textAlign = 'left';
+      ctx.fillStyle = tc.accent;
+      ctx.font = '900 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(diaNome, pad + 14, y + 28);
+
+      ctx.fillStyle = tc.textStrong;
+      ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(diaNum, pad + 14, y + 50);
+
+      // Pílulas de horários livres
+      const startX = pad + 86;
+      if (livres.length === 0) {
+        ctx.fillStyle = tc.muted;
+        ctx.font = 'italic 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('Agenda completa neste dia ✨', startX, y + 40);
+      } else {
+        let pillX = startX;
+        let pillY = y + 13;
+        const pillW = 54;
+        const pillH = 22;
+        livres.forEach((hora) => {
+          if (pillX + pillW > width - pad - 10) {
+            pillX = startX;
+            pillY += 27;
+          }
+          if (pillY + pillH <= y + dayCardH - 6) {
+            roundRect(ctx, pillX, pillY, pillW, pillH, 6);
+            ctx.fillStyle = tc.accentSoft;
+            ctx.fill();
+            ctx.strokeStyle = tc.accent;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = tc.textStrong;
+            ctx.font = '800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(hora, pillX + pillW / 2, pillY + 15);
+            pillX += pillW + 6;
+          }
+        });
+      }
+
+      y += dayCardH + gap;
+    });
+
+    // Rodapé com CTA para agendamento
+    ctx.textAlign = 'center';
+    ctx.fillStyle = tc.accent;
+    ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(`Reserve seu horário pelo WhatsApp: ${CONFIG_CLINICA.whatsapp}`, width / 2, y + 22);
+
+    ctx.fillStyle = tc.muted;
+    ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(`${CONFIG_CLINICA.instagram} • ${CONFIG_CLINICA.slogan}`, width / 2, y + 42);
+
+    canvas.toBlob(async (blob) => {
+      const fileName = `Horarios_${CONFIG_CLINICA.nome.replace(/\s+/g, '_')}_${iniStr.replace(/\//g, '-')}.png`;
+      const file = new File([blob], fileName, { type: 'image/png' });
+
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        }
+      } catch (e) {}
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: `Horários Disponíveis - ${CONFIG_CLINICA.nome}`,
+            text: `✨ Confira nossos horários disponíveis da semana (${iniStr} a ${fimStr})! Agende o seu:`
+          });
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+
+      // Fallback para computador: baixa a imagem automaticamente para postar no Instagram/WhatsApp Web
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = fileName;
+      link.click();
+    }, 'image/png');
+  }
+
+  // ==================== CLIENTES ====================
+  let editandoClienteId = null;
+
+  function normalizarChaveCliente(nome, tel) {
+    const telLimpo = String(tel || '').replace(/\D/g, '');
+    if (telLimpo.length >= 8) return 'tel_' + telLimpo;
+    return 'nome_' + String(nome || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_');
+  }
+
+  function sincronizarClientesDosOrcamentos(salvarRemoto = false) {
+    if (!dbData.clientes || Array.isArray(dbData.clientes)) dbData.clientes = {};
+    let mudou = false;
+
+    Object.values(dbData.orcamentos || {}).forEach(o => {
+      const nome = (o.nome || '').trim();
+      if (!nome || nome.toLowerCase() === 'cliente avulsa') return;
+      const tel = (o.tel || '').trim();
+      const end = (o.end || '').trim();
+      const cidade = (o.cidade || '').trim();
+      const chave = normalizarChaveCliente(nome, tel);
+
+      let existente = dbData.clientes[chave] || Object.values(dbData.clientes).find(c => {
+        const cTel = String(c.tel || '').replace(/\D/g, '');
+        const oTel = tel.replace(/\D/g, '');
+        if (oTel.length >= 8 && cTel === oTel) return true;
+        return (c.nome || '').trim().toLowerCase() === nome.toLowerCase();
+      });
+
+      if (!existente) {
+        dbData.clientes[chave] = { id: chave, nome, tel, end, cidade, obs: '', updatedAt: o.updatedAt || Date.now() };
+        mudou = true;
+      } else {
+        if (!existente.tel && tel) { existente.tel = tel; mudou = true; }
+        if (!existente.end && end) { existente.end = end; mudou = true; }
+        if (!existente.cidade && cidade) { existente.cidade = cidade; mudou = true; }
+      }
+    });
+
+    if (mudou && salvarRemoto) syncSave();
+  }
+
+  function getClientesOrdenados() {
+    sincronizarClientesDosOrcamentos(false);
+    return Object.values(dbData.clientes || {}).sort((a, b) =>
+      (a.nome || '').localeCompare(b.nome || '', 'pt-BR', { sensitivity: 'base' })
+    );
+  }
+
+  function renderClientes() {
+    const todos = getClientesOrdenados();
+    const sel = document.getElementById('selectClienteCatalogo');
+    if (sel) {
+      sel.innerHTML = `<option value="">-- Clique para escolher (${todos.length} clientes) --</option>` +
+        todos.map(c => {
+          const infoExtra = c.tel ? ` • ${c.tel}` : '';
+          return `<option value="${c.id}">${c.nome}${infoExtra}</option>`;
+        }).join('');
+    }
+
+    const countEl = document.getElementById('totalClientesCount');
+    if (countEl) countEl.textContent = todos.length;
+
+    const tbody = document.getElementById('clientesTableBody');
+    if (!tbody) return;
+
+    const termo = (document.getElementById('buscaClienteInput')?.value || '').trim().toLowerCase();
+    const filtrados = termo
+      ? todos.filter(c =>
+          (c.nome || '').toLowerCase().includes(termo) ||
+          (c.tel || '').toLowerCase().includes(termo) ||
+          (c.obs || '').toLowerCase().includes(termo)
+        )
+      : todos;
+
+    if (filtrados.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Nenhuma cliente cadastrada.</td></tr>';
+      return;
+    }
+
+    const orcs = Object.values(dbData.orcamentos || {});
+
+    tbody.innerHTML = filtrados.map(c => {
+      const cTel = String(c.tel || '').replace(/\D/g, '');
+      const qtdServicos = orcs.filter(o => {
+        const oTel = String(o.tel || '').replace(/\D/g, '');
+        if (cTel.length >= 8 && oTel === cTel) return true;
+        return (o.nome || '').trim().toLowerCase() === (c.nome || '').trim().toLowerCase();
+      }).length;
+
+      return `
+        <tr>
+          <td>
+            <strong>${c.nome}</strong>
+            ${c.tel ? `<br><span style="font-size:0.74rem;color:var(--accent);font-weight:700;">${c.tel}</span>` : ''}
+            ${c.obs ? `<br><span style="font-size:0.7rem;color:var(--muted);">📝 ${c.obs}</span>` : ''}
+          </td>
+          <td style="font-size:0.76rem;color:var(--text-soft);">
+            ${c.cidade || c.end || '<span style="color:var(--muted);">Studio</span>'}
+          </td>
+          <td style="text-align:center;font-weight:800;">${qtdServicos}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button class="btn btn-sm btn-accent" onclick="usarClienteNoOrcamento('${c.id}')" title="Agendar">Agendar</button>
+            <button class="btn btn-sm btn-outline" onclick="editarCliente('${c.id}')" title="Editar">✎</button>
+            <button class="btn btn-sm btn-danger" onclick="excluirCliente('${c.id}')" title="Excluir">✕</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function selecionarClienteCatalogo() {
+    const sel = document.getElementById('selectClienteCatalogo');
+    const id = sel.value;
+    if (!id) return;
+    const c = (dbData.clientes || {})[id];
+    if (c) {
+      document.getElementById('cliNome').value = c.nome || '';
+      document.getElementById('cliTel').value = c.tel || '';
+      document.getElementById('cliEnd').value = c.end || '';
+      document.getElementById('cliCidade').value = c.cidade || '';
+      if (c.obs && !document.getElementById('orcObs').value.trim()) {
+        document.getElementById('orcObs').value = c.obs;
+      }
+    }
+    sel.value = '';
+  }
+
+  function usarClienteNoOrcamento(id) {
+    const c = (dbData.clientes || {})[id];
+    if (!c) return;
+    novoOrcamento();
+    document.getElementById('cliNome').value = c.nome || '';
+    document.getElementById('cliTel').value = c.tel || '';
+    document.getElementById('cliEnd').value = c.end || '';
+    document.getElementById('cliCidade').value = c.cidade || '';
+    if (c.obs) document.getElementById('orcObs').value = c.obs;
+    switchTab('orcamento', document.querySelectorAll('.tab-btn')[0]);
+  }
+
+  function editarCliente(id) {
+    const c = (dbData.clientes || {})[id];
+    if (!c) return;
+    editandoClienteId = id;
+    document.getElementById('cadCliNome').value = c.nome || '';
+    document.getElementById('cadCliTel').value = c.tel || '';
+    document.getElementById('cadCliEnd').value = c.end || '';
+    document.getElementById('cadCliCidade').value = c.cidade || '';
+    document.getElementById('cadCliObs').value = c.obs || '';
+    document.getElementById('formClienteTitulo').textContent = 'Editando Cliente';
+    document.getElementById('btnSalvarCliente').textContent = 'Salvar Alterações';
+    window.scrollTo(0, 0);
+  }
+
+  function limparFormCliente() {
+    editandoClienteId = null;
+    document.getElementById('cadCliNome').value = '';
+    document.getElementById('cadCliTel').value = '';
+    document.getElementById('cadCliEnd').value = '';
+    document.getElementById('cadCliCidade').value = '';
+    document.getElementById('cadCliObs').value = '';
+    document.getElementById('formClienteTitulo').textContent = 'Cadastrar / Editar Cliente';
+    document.getElementById('btnSalvarCliente').textContent = '+ Salvar Cliente';
+  }
+
+  async function salvarClienteManual() {
+    const nome = document.getElementById('cadCliNome').value.trim();
+    const tel = document.getElementById('cadCliTel').value.trim();
+    const end = document.getElementById('cadCliEnd').value.trim();
+    const cidade = document.getElementById('cadCliCidade').value.trim();
+    const obs = document.getElementById('cadCliObs').value.trim();
+
+    if (!nome) return alert('Informe o nome da cliente.');
+    if (!dbData.clientes || Array.isArray(dbData.clientes)) dbData.clientes = {};
+
+    const id = editandoClienteId || normalizarChaveCliente(nome, tel);
+    dbData.clientes[id] = { id, nome, tel, end, cidade, obs, updatedAt: Date.now() };
+
+    limparFormCliente();
+    renderClientes();
+    await syncSave();
+  }
+
+  async function excluirCliente(id) {
+    const c = (dbData.clientes || {})[id];
+    if (!c) return;
+    if (!confirm(`Remover "${c.nome}" da lista de clientes?`)) return;
+    delete dbData.clientes[id];
+    renderClientes();
+    await syncSave();
+  }
+
+  // ==================== PROCEDIMENTOS (CATÁLOGO + CHIPS RÁPIDOS) ====================
+  let editandoProdIdx = null;
+
+  function adicionarProcedimentoPorIndice(idx) {
+    const item = dbData.atalhos[Number(idx)];
+    if (!item) return;
+    const existente = itensOrcamento.find(i => i.desc.toLowerCase() === item.desc.toLowerCase() && Number(i.val) === Number(item.val));
+    if (existente) {
+      existente.qtd += 1;
+    } else {
+      itensOrcamento.push({
+        desc: item.desc,
+        qtd: 1,
+        val: Number(item.val || 0),
+        custo: Number(item.custo || 0)
+      });
+    }
+    renderItens();
+  }
+
+  function renderProdutos() {
+    const lista = dbData.atalhos || [];
+
+    // Chips rápidos na aba principal
+    const chipsContainer = document.getElementById('quickProcedimentosChips');
+    if (chipsContainer) {
+      chipsContainer.innerHTML = lista.slice(0, 6).map((p, idx) => `
+        <button type="button" class="quick-chip" onclick="adicionarProcedimentoPorIndice(${idx})">
+          + ${p.desc} <span>${fmtMoeda(p.val)}</span>
+        </button>
+      `).join('');
+    }
+
+    const sel = document.getElementById('selectProdutoCatalogo');
+    sel.innerHTML = `<option value="">-- Clique para escolher na tabela completa (${lista.length}) --</option>` +
+      lista.map((p, idx) => `<option value="${idx}">${p.desc} — ${fmtMoeda(p.val)}</option>`).join('');
+
+    const tbody = document.getElementById('prodTableBody');
+    if (lista.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px;">Nenhum procedimento cadastrado.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = lista.map((p, idx) => {
+      const val = Number(p.val || 0);
+      const custo = Number(p.custo || 0);
+      const ganho = val - custo;
+      return `
+      <tr>
+        <td><strong>${p.desc}</strong></td>
+        <td class="num val-pos">${fmtMoeda(val)}</td>
+        <td class="num val-neg">${fmtMoeda(custo)}</td>
+        <td class="num ${ganho >= 0 ? 'val-profit' : 'val-neg'}">${fmtMoeda(ganho)}</td>
+        <td style="text-align:right;white-space:nowrap;">
+          <button class="btn btn-sm btn-outline" onclick="editarProduto(${idx})" title="Editar">✎</button>
+          <button class="btn btn-sm btn-danger" onclick="removerProduto(${idx})" title="Apagar">✕</button>
+        </td>
+      </tr>
+    `;
+    }).join('');
+  }
+
+  function editarProduto(idx) {
+    const p = dbData.atalhos[idx];
+    if (!p) return;
+    editandoProdIdx = idx;
+    document.getElementById('cadProdNome').value = p.desc || '';
+    document.getElementById('cadProdVal').value = fmtDecimalBR(p.val || 0);
+    document.getElementById('cadProdCusto').value = p.custo ? fmtDecimalBR(p.custo) : '';
+    const btn = document.querySelector('#view-produtos .btn-accent');
+    if (btn) btn.textContent = 'Salvar Alteração';
+    document.getElementById('cadProdNome').focus();
+  }
+
+  function selecionarProdutoCatalogo() {
+    const sel = document.getElementById('selectProdutoCatalogo');
+    if (sel.value === '') return;
+    adicionarProcedimentoPorIndice(sel.value);
+    sel.value = '';
+  }
+
+  async function cadastrarProduto() {
+    const desc = document.getElementById('cadProdNome').value.trim();
+    const val = parseMoedaBR(document.getElementById('cadProdVal').value);
+    const custo = parseMoedaBR(document.getElementById('cadProdCusto').value);
+    if (!desc || val <= 0) return alert('Preencha o nome e o valor do procedimento.');
+    if (!dbData.atalhos) dbData.atalhos = [];
+    if (editandoProdIdx !== null && dbData.atalhos[editandoProdIdx]) {
+      dbData.atalhos[editandoProdIdx] = { desc, val, custo };
+      editandoProdIdx = null;
+      const btn = document.querySelector('#view-produtos .btn-accent');
+      if (btn) btn.textContent = '+ Salvar Procedimento';
+    } else {
+      dbData.atalhos.push({ desc, val, custo });
+    }
+    document.getElementById('cadProdNome').value = '';
+    document.getElementById('cadProdVal').value = '';
+    document.getElementById('cadProdCusto').value = '';
+    renderProdutos();
+    await syncSave();
+  }
+
+  async function removerProduto(idx) {
+    const item = dbData.atalhos[idx];
+    if (!confirm(`Apagar "${item.desc}" da tabela?`)) return;
+    dbData.atalhos.splice(idx, 1);
+    renderProdutos();
+    await syncSave();
+  }
+
+  // ==================== NAVEGAÇÃO ====================
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + tab).classList.add('active');
+    btn.classList.add('active');
+    if (tab === 'agenda') renderAgenda();
+    if (tab === 'clientes') renderClientes();
+    if (tab === 'produtos') renderProdutos();
+    if (tab === 'financeiro') renderFinanceiro();
+    if (tab === 'historico') renderHistorico();
+  }
+
+  function togglePrintMode(enable) {
+    if (enable && itensOrcamento.length === 0) {
+      return alert('Adicione pelo menos um procedimento antes de gerar o comprovante.');
+    }
+    document.body.classList.toggle('print-mode', enable);
+    document.getElementById('printDate').textContent = fmtDataBR(document.getElementById('orcData').value);
+    document.getElementById('printHora').textContent = 'Horário: ' + document.getElementById('orcHora').value;
+    const obs = document.getElementById('orcObs').value.trim();
+    const obsBox = document.getElementById('obsPrintBox');
+    if (enable && obs) {
+      obsBox.style.display = 'block';
+      obsBox.textContent = 'Obs / Cuidados: ' + obs;
+    } else {
+      obsBox.style.display = 'none';
+    }
+    if (enable) window.scrollTo(0, 0);
+  }
+
+  // ==================== GERAR IMAGEM DO ORÇAMENTO PARA WHATSAPP ====================
+  async function enviarOrcamentoWhatsApp() {
+    const nome = document.getElementById('cliNome').value.trim() || 'Cliente';
+    const tel = document.getElementById('cliTel').value.trim();
+    const end = document.getElementById('cliEnd').value.trim();
+    const cidade = document.getElementById('cliCidade').value.trim();
+    const localLinha = [end, cidade].filter(Boolean).join(' - ');
+    const data = fmtDataBR(document.getElementById('orcData').value);
+    const hora = document.getElementById('orcHora').value;
+    const obs = document.getElementById('orcObs').value.trim();
+    const { sub, desc, total } = calcTotalOrcamento();
+
+    const tc = getTemaCanvas();
+    const scale = 2;
+    const width = 540;
+    const pad = 24;
+    const innerW = width - pad * 2;
+
+    let height = 276 + (itensOrcamento.length * 46) + 124;
+    if (localLinha) height += 26;
+    if (desc > 0) height += 48;
+    if (obs) height += 44;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = tc.bg;
+    ctx.fillRect(0, 0, width, height);
+
+    roundRect(ctx, 10, 10, width - 20, height - 20, 18);
+    ctx.strokeStyle = tc.accent;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    roundRect(ctx, pad, pad, innerW, 98, 12);
+    ctx.fillStyle = tc.headerBg;
+    ctx.fill();
+    ctx.strokeStyle = tc.border;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    drawMonogramBadge(ctx, pad + 44, pad + 49, 30, tc.accent, tc.cardBg);
+
+    ctx.font = '800 18px Georgia, serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = tc.accent;
+    ctx.fillText(CONFIG_CLINICA.nome.toUpperCase(), pad + 86, pad + 35);
+
+    ctx.fillStyle = tc.textStrong;
+    ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(`WhatsApp: ${CONFIG_CLINICA.whatsapp}`, pad + 86, pad + 55);
+
+    ctx.fillStyle = tc.muted;
+    ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(CONFIG_CLINICA.slogan, pad + 86, pad + 74);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = tc.textStrong;
+    ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('ORÇAMENTO', width - pad - 14, pad + 32);
+
+    ctx.font = '800 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = tc.accent;
+    ctx.fillText(`${data} às ${hora}`, width - pad - 14, pad + 52);
+
+    ctx.fillStyle = tc.muted;
+    ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('Válido por 10 dias', width - pad - 14, pad + 72);
+
+    let y = pad + 114;
+    const clientBoxH = localLinha ? 88 : 64;
+    roundRect(ctx, pad, y, innerW, clientBoxH, 10);
+    ctx.fillStyle = tc.cardBg;
+    ctx.fill();
+    ctx.strokeStyle = tc.border;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = tc.accent;
+    ctx.font = '800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('DADOS DA CLIENTE', pad + 14, y + 20);
+
+    ctx.fillStyle = tc.textStrong;
+    ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(`Cliente: ${nome}`, pad + 14, y + 42);
+
+    if (tel) {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = tc.textSoft;
+      ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(tel, width - pad - 14, y + 42);
+      ctx.textAlign = 'left';
+    }
+
+    if (localLinha) {
+      ctx.fillStyle = tc.textSoft;
+      ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Local: ${localLinha}`, pad + 14, y + 66);
+    }
+
+    y += clientBoxH + 16;
+    roundRect(ctx, pad, y, innerW, 34, 8);
+    ctx.fillStyle = tc.tableHeader;
+    ctx.fill();
+
+    ctx.fillStyle = tc.accent;
+    ctx.font = '800 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('PROCEDIMENTO', pad + 12, y + 21);
+    ctx.textAlign = 'center';
+    ctx.fillText('SESSÕES', width - pad - 125, y + 21);
+    ctx.textAlign = 'right';
+    ctx.fillText('SUBTOTAL', width - pad - 12, y + 21);
+
+    y += 38;
+    itensOrcamento.forEach((item, index) => {
+      if (index % 2 === 1) {
+        ctx.fillStyle = tc.rowAlt;
+        ctx.fillRect(pad, y, innerW, 44);
+      }
+      ctx.textAlign = 'left';
+      ctx.fillStyle = tc.textStrong;
+      ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(item.desc, pad + 12, y + 19);
+
+      ctx.fillStyle = tc.muted;
+      ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`${fmtMoeda(item.val)} por sessão`, pad + 12, y + 35);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = tc.textStrong;
+      ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(String(item.qtd), width - pad - 125, y + 26);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = tc.accent;
+      ctx.font = '800 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(fmtMoeda(item.qtd * item.val), width - pad - 12, y + 26);
+
+      ctx.strokeStyle = tc.border;
+      ctx.beginPath();
+      ctx.moveTo(pad, y + 44);
+      ctx.lineTo(width - pad, y + 44);
+      ctx.stroke();
+
+      y += 44;
+    });
+
+    if (desc > 0) {
+      y += 14;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = tc.muted;
+      ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Subtotal: ${fmtMoeda(sub)}`, width - pad - 12, y + 12);
+      ctx.fillStyle = tc.accent;
+      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Desconto: -${fmtMoeda(desc)}`, width - pad - 12, y + 30);
+      y += 34;
+    }
+
+    if (obs) {
+      y += 14;
+      roundRect(ctx, pad, y, innerW, 34, 8);
+      ctx.fillStyle = tc.tableHeader;
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = tc.textSoft;
+      ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Obs: ${obs}`, pad + 12, y + 21);
+      y += 38;
+    }
+
+    y += 16;
+    roundRect(ctx, pad, y, innerW, 56, 12);
+    ctx.fillStyle = tc.accentSoft;
+    ctx.fill();
+    ctx.strokeStyle = tc.accent;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = tc.accent;
+    ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('VALOR TOTAL', pad + 16, y + 33);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = tc.textStrong;
+    ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(fmtMoeda(total), width - pad - 16, y + 36);
+
+    canvas.toBlob(async (blob) => {
+      const fileName = `Orcamento_${CONFIG_CLINICA.nome.replace(/\s+/g, '_')}_${nome.replace(/\s+/g, '_')}.png`;
+      const file = new File([blob], fileName, { type: 'image/png' });
+      const telRaw = document.getElementById('cliTel').value.replace(/\D/g, '');
+      const phoneParam = telRaw.length >= 10 ? (telRaw.startsWith('55') ? telRaw : '55' + telRaw) : '';
+      const waUrl = phoneParam ? `https://wa.me/${phoneParam}` : `https://wa.me/`;
+
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        }
+      } catch (e) {}
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: `Orçamento - ${CONFIG_CLINICA.nome}`,
+            text: `Olá ${nome}! ✨ Segue o orçamento dos seus procedimentos na ${CONFIG_CLINICA.nome}:`
+          });
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+
+      window.open(waUrl, '_blank');
+    }, 'image/png');
+  }
+
+  // ==================== ORÇAMENTO / AGENDAMENTO ====================
+  function addItem() {
+    const descEl = document.getElementById('itemDesc');
+    const desc = descEl.value.trim();
+    const qtd = parseInt(document.getElementById('itemQtd').value) || 1;
+    const val = parseMoedaBR(document.getElementById('itemVal').value);
+    if (!desc || val <= 0) return alert('Escolha um procedimento ou preencha o nome e o valor.');
+    const catMatch = (dbData.atalhos || []).find(p => p.desc.toLowerCase() === desc.toLowerCase());
+    const custo = catMatch ? Number(catMatch.custo || 0) : 0;
+    itensOrcamento.push({ desc, qtd, val, custo });
+    descEl.value = '';
+    document.getElementById('itemQtd').value = '1';
+    document.getElementById('itemVal').value = '';
+    renderItens();
+  }
+
+  function editarItemOrcamento(idx) {
+    const item = itensOrcamento[idx];
+    if (!item) return;
+
+    const novaDesc = prompt('Editar nome do procedimento:', item.desc);
+    if (novaDesc === null) return;
+    const descLimpa = novaDesc.trim();
+    if (!descLimpa) return alert('O nome não pode ficar vazio.');
+
+    const novaQtdStr = prompt('Editar quantidade de sessões:', String(item.qtd));
+    if (novaQtdStr === null) return;
+    const novaQtd = parseInt(novaQtdStr, 10);
+    if (isNaN(novaQtd) || novaQtd <= 0) return alert('Informe uma quantidade válida.');
+
+    const novoValStr = prompt('Editar valor unitário (R$):', fmtDecimalBR(item.val));
+    if (novoValStr === null) return;
+    const novoVal = parseMoedaBR(novoValStr);
+    if (novoVal <= 0) return alert('Informe um valor válido.');
+
+    itensOrcamento[idx] = { ...item, desc: descLimpa, qtd: novaQtd, val: novoVal };
+    renderItens();
+  }
+
+  function removeItem(idx) {
+    itensOrcamento.splice(idx, 1);
+    renderItens();
+  }
+
+  function calcTotalOrcamento() {
+    const sub = itensOrcamento.reduce((acc, i) => acc + (i.qtd * i.val), 0);
+    const desc = parseMoedaBR(document.getElementById('orcDesc').value);
+    return { sub, desc, total: Math.max(0, sub - desc) };
+  }
+
+  function renderItens() {
+    const tbody = document.getElementById('orcItensBody');
+    if (itensOrcamento.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Toque em um procedimento acima para começar.</td></tr>';
+    } else {
+      tbody.innerHTML = itensOrcamento.map((item, idx) => `
+        <tr>
+          <td><strong>${item.desc}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${fmtMoeda(item.val)} / sessão</span></td>
+          <td style="text-align:center;font-weight:700;">${item.qtd}</td>
+          <td class="num">${fmtMoeda(item.qtd * item.val)}</td>
+          <td class="no-print" style="text-align:right;white-space:nowrap;">
+            <button class="btn btn-sm btn-outline" onclick="editarItemOrcamento(${idx})" title="Editar">✎</button>
+            <button class="btn btn-sm btn-danger" onclick="removeItem(${idx})" title="Remover">✕</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    const { desc, total } = calcTotalOrcamento();
+    document.getElementById('orcTotalDisplay').textContent = fmtMoeda(total);
+    document.getElementById('descontoInfo').textContent = desc > 0 ? `Desconto aplicado: -${fmtMoeda(desc)}` : '';
+  }
+
+  function novoOrcamento() {
+    editandoId = null;
+    itensOrcamento = [];
+    document.getElementById('cliNome').value = '';
+    document.getElementById('cliTel').value = '';
+    document.getElementById('cliEnd').value = '';
+    document.getElementById('cliCidade').value = '';
+    document.getElementById('orcDesc').value = '';
+    document.getElementById('orcObs').value = '';
+    document.getElementById('orcData').value = hojeISO();
+    if (HORARIOS_AGENDA.length > 0) document.getElementById('orcHora').value = HORARIOS_AGENDA[1] || HORARIOS_AGENDA[0];
+    renderItens();
+  }
+
+  function perguntarStatusPagamentoAprovacao(formaAtual) {
+    const formas = getFormasPagamento();
+    const listaNumerada = formas.map((f, i) => `${i + 1} - ${f}`).join('\n');
+    const msg =
+      `A cliente JÁ PAGOU este atendimento?\n\n` +
+      `0 - Ainda NÃO pagou (Deixar em A RECEBER)\n` +
+      `${listaNumerada}\n\n` +
+      `Digite 0 ou o número/nome da forma de pagamento:`;
+
+    const padrao = formaAtual ? formaAtual : '0';
+    const resp = prompt(msg, padrao);
+    if (resp === null) return null;
+
+    const limpo = resp.trim();
+    if (limpo === '0' || limpo.toLowerCase() === 'nao' || limpo.toLowerCase() === 'não') {
+      return { pago: false, formaPagamento: '' };
+    }
+
+    const num = parseInt(limpo, 10);
+    if (!isNaN(num) && num >= 1 && num <= formas.length) {
+      return { pago: true, formaPagamento: formas[num - 1] };
+    }
+
+    return { pago: true, formaPagamento: limpo || formas[0] || 'Pix' };
+  }
+
+  function escolherFormaRecebimentoPrompt(formaAtual) {
+    const formas = getFormasPagamento();
+    const listaNumerada = formas.map((f, i) => `${i + 1} - ${f}`).join('\n');
+    const padrao = formaAtual || formas[0] || 'Pix';
+    const resp = prompt(`Informe a forma de recebimento:\n${listaNumerada}\n\nDigite o número ou o nome:`, padrao);
+    if (resp === null) return null;
+    const limpo = resp.trim();
+    if (!limpo) return padrao;
+    const num = parseInt(limpo, 10);
+    if (!isNaN(num) && num >= 1 && num <= formas.length) return formas[num - 1];
+    return limpo;
+  }
+
+  async function salvarOrcamento(status) {
+    if (itensOrcamento.length === 0) return alert('Adicione pelo menos um procedimento antes de salvar.');
+    const nome = document.getElementById('cliNome').value.trim() || 'Cliente Avulsa';
+    const tel = document.getElementById('cliTel').value.trim();
+    const end = document.getElementById('cliEnd').value.trim();
+    const cidade = document.getElementById('cliCidade').value.trim();
+    const data = document.getElementById('orcData').value || hojeISO();
+    const hora = document.getElementById('orcHora').value || '09:00';
+    const obs = document.getElementById('orcObs').value.trim();
+    const { desc, total } = calcTotalOrcamento();
+
+    let pago = false;
+    let formaRecebimento = '';
+    if (status === 'concluido') {
+      const pagInfo = perguntarStatusPagamentoAprovacao();
+      if (pagInfo === null) return;
+      pago = pagInfo.pago;
+      formaRecebimento = pagInfo.formaPagamento;
+    }
+
+    const id = editandoId || ('orc_' + Date.now());
+    const registro = {
+      id, nome, tel, end, cidade, data, hora, obs, desc, total, status,
+      pago: status === 'concluido' ? pago : false,
+      formaPagamento: formaRecebimento,
+      itens: [...itensOrcamento],
+      updatedAt: Date.now()
+    };
+
+    dbData.orcamentos[id] = registro;
+    if (nome && nome.toLowerCase() !== 'cliente avulsa') {
+      if (!dbData.clientes || Array.isArray(dbData.clientes)) dbData.clientes = {};
+      const cliKey = normalizarChaveCliente(nome, tel);
+      const existente = dbData.clientes[cliKey] || Object.values(dbData.clientes).find(c => {
+        const cTel = String(c.tel || '').replace(/\D/g, '');
+        const oTel = tel.replace(/\D/g, '');
+        if (oTel.length >= 8 && cTel === oTel) return true;
+        return (c.nome || '').trim().toLowerCase() === nome.toLowerCase();
+      });
+      const targetId = existente ? existente.id : cliKey;
+      dbData.clientes[targetId] = {
+        id: targetId,
+        nome,
+        tel: tel || (existente ? existente.tel : ''),
+        end: end || (existente ? existente.end : ''),
+        cidade: cidade || (existente ? existente.cidade : ''),
+        obs: obs || (existente ? existente.obs : ''),
+        updatedAt: Date.now()
+      };
+      renderClientes();
+    }
+
+    const finId = 'fin_' + id;
+    if (status === 'concluido' && pago) {
+      dbData.lancamentos[finId] = {
+        id: finId,
+        tipo: 'receita',
+        categoria: 'recebimento',
+        formaPagamento: formaRecebimento,
+        data,
+        desc: `Sessão: ${nome} (${itensOrcamento.map(i => i.desc).join(', ')})`,
+        valor: total
+      };
+    } else {
+      delete dbData.lancamentos[finId];
+    }
+
+    if (status === 'concluido') {
+      const [y, m, d] = data.split('-').map(Number);
+      agendaInicioSemana = getSegundaDaSemana(new Date(y, m - 1, d));
+      registrarNotificacaoAprovacao(registro);
+    }
+
+    await syncSave();
+    renderAgenda();
+    renderFinanceiro();
+    if (status === 'concluido') {
+      alert(pago
+        ? `Horário CONFIRMADO (${fmtDataBR(data)} às ${hora}) e lançado no CAIXA (${formaRecebimento})!`
+        : `Horário CONFIRMADO (${fmtDataBR(data)} às ${hora}) e lançado em A RECEBER!`);
+    } else {
+      alert('Orçamento salvo! Ainda não ocupa horário na agenda.');
+    }
+    novoOrcamento();
+  }
+
+  async function aprovarOrcamentoHistorico(id) {
+    const o = dbData.orcamentos[id];
+    if (!o) return;
+    const pagInfo = perguntarStatusPagamentoAprovacao(o.formaPagamento);
+    if (pagInfo === null) return;
+
+    o.status = 'concluido';
+    o.pago = pagInfo.pago;
+    o.formaPagamento = pagInfo.formaPagamento;
+    o.updatedAt = Date.now();
+
+    const finId = 'fin_' + id;
+    if (pagInfo.pago) {
+      dbData.lancamentos[finId] = {
+        id: finId,
+        tipo: 'receita',
+        categoria: 'recebimento',
+        formaPagamento: pagInfo.formaPagamento,
+        data: o.data,
+        desc: `Sessão: ${o.nome} (${(o.itens || []).map(i => i.desc).join(', ')})`,
+        valor: o.total
+      };
+    } else {
+      delete dbData.lancamentos[finId];
+    }
+
+    registrarNotificacaoAprovacao(o);
+    await syncSave();
+    renderHistorico();
+    renderAgenda();
+    renderFinanceiro();
+  }
+
+  async function darBaixaFuturo(id) {
+    const o = dbData.orcamentos[id];
+    if (!o) return;
+    const formaRecebimento = escolherFormaRecebimentoPrompt(o.formaPagamento);
+    if (formaRecebimento === null) return;
+
+    o.pago = true;
+    o.formaPagamento = formaRecebimento;
+    o.updatedAt = Date.now();
+
+    const finId = 'fin_' + id;
+    dbData.lancamentos[finId] = {
+      id: finId,
+      tipo: 'receita',
+      categoria: 'recebimento',
+      formaPagamento: formaRecebimento,
+      data: hojeISO(),
+      desc: `Sessão: ${o.nome} (${(o.itens || []).map(i => i.desc).join(', ')})`,
+      valor: o.total
+    };
+
+    await syncSave();
+    renderFinanceiro();
+    renderHistorico();
+    alert(`Recebimento de ${fmtMoeda(o.total)} (${o.nome}) confirmado no Caixa!`);
+  }
+
+  // ==================== CAIXA & FORMAS DE PAGAMENTO ====================
+  function isOrcamentoPago(o) {
+    if (!o || o.status !== 'concluido') return false;
+    if (typeof o.pago === 'boolean') return o.pago;
+    if (dbData.lancamentos && dbData.lancamentos['fin_' + o.id]) return true;
+    return Boolean(o.formaPagamento);
+  }
+
+  function getFormasPagamento() {
+    if (!Array.isArray(dbData.formasPagamento) || dbData.formasPagamento.length === 0) {
+      dbData.formasPagamento = [...FORMAS_PAGAMENTO_PADRAO];
+    }
+    return dbData.formasPagamento;
+  }
+
+  function renderFormasPagamento() {
+    const formas = getFormasPagamento();
+
+    const selCompra = document.getElementById('finFormaPag');
+    if (selCompra) {
+      const prev = selCompra.value;
+      selCompra.innerHTML = formas.map(f => `<option value="${f}">${f}</option>`).join('');
+      if (formas.includes(prev)) selCompra.value = prev;
+    }
+
+    const selFiltro = document.getElementById('filtroFormaPag');
+    if (selFiltro) {
+      const prevFiltro = selFiltro.value || 'todas';
+      selFiltro.innerHTML = `<option value="todas">Todas as formas</option>` +
+        formas.map(f => `<option value="${f}">${f}</option>`).join('') +
+        `<option value="Não informada">Não informada</option>`;
+      selFiltro.value = prevFiltro;
+    }
+
+    const chipsBox = document.getElementById('listaFormasPagamentoChips');
+    if (chipsBox) {
+      chipsBox.innerHTML = formas.map((f, idx) => `
+        <span class="pay-tag-item">
+          <span>${f}</span>
+          <button type="button" class="pay-tag-del" onclick="removerFormaPagamento(${idx})" title="Remover">✕</button>
+        </span>
+      `).join('');
+    }
+  }
+
+  async function adicionarFormaPagamento() {
+    const input = document.getElementById('novaFormaPagInput');
+    const nome = input.value.trim();
+    if (!nome) return alert('Digite o nome da forma de pagamento.');
+    const formas = getFormasPagamento();
+    if (formas.some(f => f.toLowerCase() === nome.toLowerCase())) return alert('Já cadastrada.');
+    formas.push(nome);
+    input.value = '';
+    renderFormasPagamento();
+    await syncSave();
+  }
+
+  async function removerFormaPagamento(idx) {
+    const formas = getFormasPagamento();
+    if (formas.length <= 1) return alert('Mantenha pelo menos uma forma de pagamento.');
+    if (!confirm(`Remover "${formas[idx]}"?`)) return;
+    formas.splice(idx, 1);
+    renderFormasPagamento();
+    await syncSave();
+  }
+
+  async function registrarCompraMercadoria() {
+    const desc = document.getElementById('finDesc').value.trim();
+    const valor = parseMoedaBR(document.getElementById('finValor').value);
+    const formaPagamento = document.getElementById('finFormaPag').value || getFormasPagamento()[0] || 'Pix';
+    const data = document.getElementById('finData').value || hojeISO();
+
+    if (!desc || valor <= 0) return alert('Informe o produto comprado e o valor.');
+
+    const id = 'fin_' + Date.now();
+    dbData.lancamentos[id] = { id, tipo: 'despesa', categoria: 'mercadoria', formaPagamento, data, desc: `Compra: ${desc}`, valor };
+
+    document.getElementById('finDesc').value = '';
+    document.getElementById('finValor').value = '';
+
+    await syncSave();
+    renderFinanceiro();
+  }
+
+  async function alterarFormaPagamentoLancamento(id) {
+    const l = dbData.lancamentos[id];
+    if (!l) return;
+    const novaForma = escolherFormaRecebimentoPrompt(l.formaPagamento);
+    if (novaForma === null) return;
+    l.formaPagamento = novaForma;
+    if (id.startsWith('fin_orc_')) {
+      const orcId = id.replace('fin_', '');
+      if (dbData.orcamentos[orcId]) dbData.orcamentos[orcId].formaPagamento = novaForma;
+    }
+    await syncSave();
+    renderFinanceiro();
+  }
+
+  async function excluirLancamento(id) {
+    if (!confirm('Excluir este registro do caixa?')) return;
+    delete dbData.lancamentos[id];
+    if (id.startsWith('fin_orc_')) {
+      const orcId = id.replace('fin_', '');
+      if (dbData.orcamentos[orcId]) {
+        dbData.orcamentos[orcId].pago = false;
+        dbData.orcamentos[orcId].formaPagamento = '';
+      }
+    }
+    await syncSave();
+    renderFinanceiro();
+  }
+
+  function limparFiltrosExtrato() {
+    document.getElementById('filtroDataIni').value = '';
+    document.getElementById('filtroDataFim').value = '';
+    document.getElementById('filtroTipoCaixa').value = 'todos';
+    document.getElementById('filtroFormaPag').value = 'todas';
+    renderFinanceiro();
+  }
+
+  function renderFinanceiro() {
+    renderFormasPagamento();
+
+    const futurosLista = Object.values(dbData.orcamentos || {})
+      .filter(o => o.status === 'concluido' && !isOrcamentoPago(o))
+      .sort((a, b) => (a.data || '').localeCompare(b.data || ''));
+
+    const totalFuturos = futurosLista.reduce((acc, o) => acc + Number(o.total || 0), 0);
+    document.getElementById('kpiFuturos').textContent = fmtMoeda(totalFuturos);
+    document.getElementById('futurosCount').textContent = futurosLista.length;
+
+    const futBody = document.getElementById('futurosTableBody');
+    if (futurosLista.length === 0) {
+      futBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:12px;">Nenhum valor pendente a receber.</td></tr>';
+    } else {
+      futBody.innerHTML = futurosLista.map(o => `
+        <tr>
+          <td style="white-space:nowrap;">${fmtDataBR(o.data)}<br><span style="font-size:0.7rem;color:var(--muted);">${o.hora || '09:00'}</span></td>
+          <td><strong>${o.nome}</strong><br><span style="font-size:0.72rem;color:var(--muted);">${(o.itens || []).map(i => i.desc).join(', ')}</span></td>
+          <td class="num val-future" style="white-space:nowrap;">${fmtMoeda(o.total)}</td>
+          <td style="text-align:right;">
+            <button class="btn btn-sm btn-accent" onclick="darBaixaFuturo('${o.id}')">Receber</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    const dataIni = document.getElementById('filtroDataIni').value;
+    const dataFim = document.getElementById('filtroDataFim').value;
+    const tipoFiltro = document.getElementById('filtroTipoCaixa').value;
+    const formaFiltro = document.getElementById('filtroFormaPag').value || 'todas';
+
+    const lista = Object.values(dbData.lancamentos || {})
+      .filter(l => {
+        if (l.pago === false) return false;
+        if (dataIni && l.data && l.data < dataIni) return false;
+        if (dataFim && l.data && l.data > dataFim) return false;
+        if (tipoFiltro !== 'todos' && l.tipo !== tipoFiltro) return false;
+        const formaItem = l.formaPagamento || 'Não informada';
+        if (formaFiltro !== 'todas' && formaItem !== formaFiltro) return false;
+        return true;
+      })
+      .sort((a, b) => (b.data || '').localeCompare(a.data || '') || (b.id || '').localeCompare(a.id || ''));
+
+    let rec = 0, desp = 0;
+    const porFormaReceita = {};
+
+    lista.forEach(l => {
+      const val = Number(l.valor || 0);
+      const fp = l.formaPagamento || 'Não informada';
+      if (l.tipo === 'receita') {
+        rec += val;
+        porFormaReceita[fp] = (porFormaReceita[fp] || 0) + val;
+      } else {
+        desp += val;
+      }
+    });
+
+    document.getElementById('kpiReceita').textContent = fmtMoeda(rec);
+    document.getElementById('kpiDespesa').textContent = fmtMoeda(desp);
+    const lucro = rec - desp;
+    const elLucro = document.getElementById('kpiLucro');
+    elLucro.textContent = fmtMoeda(lucro);
+    elLucro.className = 'kpi-val ' + (lucro >= 0 ? 'val-profit' : 'val-neg');
+
+    const resumoBox = document.getElementById('resumoPorFormaPag');
+    const entradasPorForma = Object.entries(porFormaReceita);
+    resumoBox.innerHTML = entradasPorForma.length > 0
+      ? entradasPorForma.map(([forma, totalForma]) => `
+          <div class="resumo-pag-pill">
+            <span style="color:var(--muted);">${forma}:</span> <strong style="color:var(--accent);">${fmtMoeda(totalForma)}</strong>
+          </div>
+        `).join('')
+      : '';
+
+    const tbody = document.getElementById('finTableBody');
+    if (lista.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Nenhuma movimentação encontrada.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = lista.map(l => `
+      <tr>
+        <td style="white-space:nowrap;">${fmtDataBR(l.data)}</td>
+        <td>
+          <div>${l.desc}</div>
+          <span class="pay-chip" style="cursor:pointer;" onclick="alterarFormaPagamentoLancamento('${l.id}')">
+            ${l.formaPagamento || 'Não informada'} ✎
+          </span>
+        </td>
+        <td class="num ${l.tipo === 'receita' ? 'val-pos' : 'val-neg'}" style="white-space:nowrap;">
+          ${l.tipo === 'receita' ? '+' : '-'} ${fmtMoeda(l.valor)}
+        </td>
+        <td style="text-align:right;">
+          <button class="btn btn-sm btn-danger" onclick="excluirLancamento('${l.id}')">✕</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // ==================== HISTÓRICO ====================
+  function renderHistorico() {
+    const lista = Object.values(dbData.orcamentos || {}).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    const tbody = document.getElementById('histTableBody');
+    if (lista.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Nenhum registro salvo.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = lista.map(o => {
+      const pago = isOrcamentoPago(o);
+      let pagChip = '';
+      if (o.status === 'concluido') {
+        pagChip = pago
+          ? `<br><span class="pay-chip">Pago: ${o.formaPagamento || 'Confirmado'}</span>`
+          : `<br><span class="pay-chip" style="color:var(--amber);border-color:var(--amber-border);">A Receber</span>`;
+      }
+      return `
+      <tr>
+        <td>
+          <strong>${o.nome}</strong><br>
+          <span style="font-size:0.75rem;color:var(--muted);">${fmtDataBR(o.data)} às ${o.hora || '09:00'} • ${(o.itens || []).length} proc.</span>
+          ${pagChip}
+        </td>
+        <td>
+          <span class="badge-status ${o.status === 'concluido' ? 'st-ok' : 'st-orc'}">
+            ${o.status === 'concluido' ? 'Confirmado' : 'Orçamento'}
+          </span>
+        </td>
+        <td class="num">${fmtMoeda(o.total)}</td>
+        <td style="text-align:right;white-space:nowrap;">
+          ${o.status !== 'concluido' ? `<button class="btn btn-sm btn-accent" onclick="aprovarOrcamentoHistorico('${o.id}')" title="Confirmar">✓</button>` : ''}
+          <button class="btn btn-sm btn-outline" onclick="carregarOrcamento('${o.id}')">Editar</button>
+          <button class="btn btn-sm btn-danger" onclick="excluirOrcamento('${o.id}')">✕</button>
+        </td>
+      </tr>
+    `;
+    }).join('');
+  }
+
+  function carregarOrcamento(id) {
+    const o = dbData.orcamentos[id];
+    if (!o) return;
+    editandoId = o.id;
+    document.getElementById('cliNome').value = o.nome || '';
+    document.getElementById('cliTel').value = o.tel || '';
+    document.getElementById('cliEnd').value = o.end || '';
+    document.getElementById('cliCidade').value = o.cidade || '';
+    document.getElementById('orcData').value = o.data || hojeISO();
+    document.getElementById('orcHora').value = o.hora || '09:00';
+    document.getElementById('orcDesc').value = o.desc ? fmtDecimalBR(o.desc) : '';
+    document.getElementById('orcObs').value = o.obs || '';
+    itensOrcamento = JSON.parse(JSON.stringify(o.itens || []));
+    renderItens();
+    switchTab('orcamento', document.querySelectorAll('.tab-btn')[0]);
+  }
+
+  async function excluirOrcamento(id) {
+    if (!confirm('Excluir este registro?')) return;
+    delete dbData.orcamentos[id];
+    delete dbData.lancamentos['fin_' + id];
+    if (Array.isArray(dbData.notificacoes)) {
+      dbData.notificacoes = dbData.notificacoes.filter(n => n.orcId !== id);
+      renderNotificacoes();
+    }
+    await syncSave();
+    renderHistorico();
+    renderAgenda();
+    renderFinanceiro();
+  }
+
+  // ==================== FIREBASE REST SYNC (NÓ ÚNICO TRAVADO) ====================
+  const STORAGE_KEY_LOCAL = `estetica_data_${CONFIG_CLINICA.firebaseNode}`;
+
+  async function syncLoad() {
+    const local = localStorage.getItem(STORAGE_KEY_LOCAL);
+    if (local) {
+      try {
+        const parsed = JSON.parse(local);
+        dbData = {
+          orcamentos: parsed.orcamentos || {},
+          lancamentos: parsed.lancamentos || {},
+          atalhos: Array.isArray(parsed.atalhos) ? parsed.atalhos : [...CONFIG_CLINICA.procedimentosIniciais],
+          clientes: (parsed.clientes && !Array.isArray(parsed.clientes)) ? parsed.clientes : {},
+          bloqueiosAgenda: parsed.bloqueiosAgenda || {},
+          notificacoes: Array.isArray(parsed.notificacoes) ? parsed.notificacoes : [],
+          formasPagamento: Array.isArray(parsed.formasPagamento) && parsed.formasPagamento.length > 0 ? parsed.formasPagamento : [...FORMAS_PAGAMENTO_PADRAO]
+        };
+      } catch (e) {}
+    }
+
+    renderClientes();
+    renderProdutos();
+    renderFinanceiro();
+    renderAgenda();
+    renderNotificacoes();
+    verificarLembretesAgendados(false);
+
+    const url = CONFIG_CLINICA.firebaseUrl.replace(/\/$/, '');
+    const badge = document.getElementById('syncStatus');
+    if (!url || url.includes('SEU-PROJETO-ESTETICA')) {
+      badge.textContent = 'Modo Local';
+      badge.className = 'sync-badge sync-warn';
+      return;
+    }
+
+    try {
+      badge.textContent = 'Sincronizando...';
+      const res = await fetch(`${url}/${CONFIG_CLINICA.firebaseNode}.json`);
+      if (!res.ok) throw new Error('Erro HTTP');
+      const remote = await res.json();
+      if (remote) {
+        dbData = {
+          orcamentos: remote.orcamentos || {},
+          lancamentos: remote.lancamentos || {},
+          atalhos: Array.isArray(remote.atalhos) ? remote.atalhos : dbData.atalhos,
+          clientes: (remote.clientes && !Array.isArray(remote.clientes)) ? remote.clientes : (dbData.clientes || {}),
+          bloqueiosAgenda: remote.bloqueiosAgenda || {},
+          notificacoes: Array.isArray(remote.notificacoes) ? remote.notificacoes : [],
+          formasPagamento: Array.isArray(remote.formasPagamento) && remote.formasPagamento.length > 0 ? remote.formasPagamento : dbData.formasPagamento
+        };
+        localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(dbData));
+        renderClientes();
+        renderProdutos();
+        renderFinanceiro();
+        renderAgenda();
+        renderNotificacoes();
+        verificarLembretesAgendados(true);
+      }
+      badge.textContent = 'Nuvem OK';
+      badge.className = 'sync-badge sync-ok';
+    } catch (e) {
+      badge.textContent = 'Offline';
+      badge.className = 'sync-badge sync-warn';
+    }
+  }
+
+  async function syncSave() {
+    localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(dbData));
+    const url = CONFIG_CLINICA.firebaseUrl.replace(/\/$/, '');
+    const badge = document.getElementById('syncStatus');
+    if (!url || url.includes('SEU-PROJETO-ESTETICA')) return;
+
+    try {
+      badge.textContent = 'Salvando...';
+      const res = await fetch(`${url}/${CONFIG_CLINICA.firebaseNode}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dbData)
+      });
+      if (!res.ok) throw new Error('Erro');
+      badge.textContent = 'Nuvem OK';
+      badge.className = 'sync-badge sync-ok';
+    } catch (e) {
+      badge.textContent = 'Offline';
+      badge.className = 'sync-badge sync-warn';
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncLoad();
+  });
+  setInterval(() => {
+    verificarLembretesAgendados(true);
+    const active = document.activeElement;
+    const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT');
+    if (!document.hidden && !isTyping) syncLoad();
+  }, 30000);
+
+  bindMoneyInputs();
+  renderItens();
+  syncLoad();
+</script>
+</body>
+</html>
