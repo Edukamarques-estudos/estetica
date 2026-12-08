@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Studio - Estética (Teste)• Agendamentos, Orçamentos & Caixa</title>
+  <title>Manicure - Agenda (testes) • Agendamentos, Orçamentos & Caixa</title>
   <meta name="theme-color" content="#140e12">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta id="metaAppleTitle" name="apple-mobile-web-app-title" content="Studio - Estética">
+  <meta id="metaAppleTitle" name="apple-mobile-web-app-title" content="Manicure - Agenda (testes)">
   <link id="pwaManifestLink" rel="manifest" href="">
   <link id="appleTouchIcon" rel="apple-touch-icon" href="">
   <link id="faviconLink" rel="icon" type="image/png" href="">
@@ -415,7 +415,7 @@
       box-shadow: 0 0 0 2px var(--accent-soft);
     }
 
-    /* Chips rápidos de procedimentos */
+    /* Chips rápidos de serviços */
     .quick-chips {
       display: flex;
       flex-wrap: wrap;
@@ -789,6 +789,48 @@
       white-space: nowrap;
     }
 
+    /* Tutorial Cards */
+    .tut-step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .tut-step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tut-num {
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 900;
+      font-size: 0.75rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tut-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+    .tut-desc {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .tut-desc strong {
+      color: var(--accent);
+    }
+
     /* ==================== MODO PRINT (FOLHA ELEGANTE PARA WHATSAPP / INSTAGRAM) ==================== */
     .print-header { display: none; }
     .print-actions-bar { display: none; }
@@ -852,9 +894,9 @@
 
 <header>
   <div class="brand">
-    <div class="brand-monogram" id="headerMonogram">SB</div>
+    <div class="brand-monogram" id="headerMonogram">MA</div>
     <div class="brand-text">
-      <h1 id="headerClinicName">Studio - Estética</h1>
+      <h1 id="headerClinicName">Manicure - Agenda (testes)</h1>
       <span id="headerClinicSub">Agendamentos • Orçamentos • Caixa</span>
     </div>
   </div>
@@ -888,9 +930,10 @@
   <button class="tab-btn active" onclick="switchTab('orcamento', this)">Agendar / Orçar</button>
   <button class="tab-btn" onclick="switchTab('agenda', this)">Agenda & Stories</button>
   <button class="tab-btn" onclick="switchTab('clientes', this)">Clientes</button>
-  <button class="tab-btn" onclick="switchTab('produtos', this)">Procedimentos</button>
+  <button class="tab-btn" onclick="switchTab('produtos', this)">Serviços</button>
   <button class="tab-btn" onclick="switchTab('financeiro', this)">Caixa</button>
   <button class="tab-btn" onclick="switchTab('historico', this)">Histórico</button>
+  <button class="tab-btn" onclick="switchTab('tutorial', this)">📖 Tutorial</button>
 </nav>
 
 <div class="container">
@@ -901,11 +944,11 @@
       <!-- Cabeçalho exclusivo da Tela de Print -->
       <div class="print-header">
         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <div id="printMonogram" style="width:50px;height:50px;border-radius:50%;border:2px solid #f472b6;background:#261b22;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:#f472b6;flex-shrink:0;">SB</div>
+          <div id="printMonogram" style="width:50px;height:50px;border-radius:50%;border:2px solid #f472b6;background:#261b22;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:#f472b6;flex-shrink:0;">MA</div>
           <div>
-            <div id="printClinicName" style="font-size:1.08rem;font-weight:900;color:#f472b6;letter-spacing:0.3px;">STUDIO - ESTÉTICA (TESTE)</div>
+            <div id="printClinicName" style="font-size:1.05rem;font-weight:900;color:#f472b6;letter-spacing:0.3px;">MANICURE - AGENDA (TESTES)</div>
             <div id="printClinicWhats" style="font-size:0.78rem;font-weight:800;color:#ffffff;margin-top:2px;">WhatsApp: (11) 99999-9999</div>
-            <div id="printClinicSlogan" style="font-size:0.7rem;color:#f5d0fe;margin-top:1px;">Realçando a sua beleza natural</div>
+            <div id="printClinicSlogan" style="font-size:0.7rem;color:#f5d0fe;margin-top:1px;">Unhas impecáveis e cuidado especial</div>
           </div>
         </div>
         <div style="text-align:right;flex-shrink:0;">
@@ -916,7 +959,7 @@
       </div>
 
       <div class="card-title no-print">
-        <span>✨ Novo Atendimento / Orçamento</span>
+        <span>💅 Novo Atendimento / Orçamento</span>
         <button class="btn btn-sm btn-outline" onclick="novoOrcamento()">+ Limpar</button>
       </div>
 
@@ -951,8 +994,8 @@
 
       <div class="grid-end-cidade">
         <div class="form-group">
-          <label>Endereço / Bairro (Opcional — p/ atendimento domiciliar)</label>
-          <input type="text" id="cliEnd" placeholder="Ex: Atendimento no Studio ou Rua X, 123">
+          <label>Endereço / Bairro (Opcional — p/ atendimento em domicílio)</label>
+          <input type="text" id="cliEnd" placeholder="Ex: Atendimento no Espaço ou Rua X, 123">
         </div>
         <div class="form-group">
           <label>Cidade</label>
@@ -960,13 +1003,13 @@
         </div>
       </div>
 
-      <!-- Seleção Rápida de Procedimentos -->
+      <!-- Seleção Rápida de Serviços -->
       <div class="no-print" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--border);">
-        <label>Toque rápido nos Procedimentos mais pedidos:</label>
+        <label>Toque rápido nos Serviços mais pedidos:</label>
         <div class="quick-chips" id="quickProcedimentosChips"></div>
 
         <div class="form-group">
-          <label>Ou escolha na lista completa de Procedimentos</label>
+          <label>Ou escolha na tabela completa de Manicure e Pedicure</label>
           <select id="selectProdutoCatalogo" onchange="selecionarProdutoCatalogo()">
             <option value="">-- Clique para incluir direto --</option>
           </select>
@@ -974,11 +1017,11 @@
 
         <div class="grid-item-add">
           <div class="form-group" style="margin-bottom:0;">
-            <label>Procedimento Avulso / Personalizado</label>
-            <input type="text" id="itemDesc" placeholder="Ex: Pacote 4 Sessões Drenagem">
+            <label>Serviço Avulso / Personalizado</label>
+            <input type="text" id="itemDesc" placeholder="Ex: Decoração 3D / Reparo de unha">
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label>Sessões</label>
+            <label>Qtd</label>
             <input type="number" id="itemQtd" value="1" min="1">
           </div>
           <div class="form-group" style="margin-bottom:0;">
@@ -994,7 +1037,7 @@
         <table>
           <thead>
             <tr>
-              <th>Procedimento</th>
+              <th>Serviço</th>
               <th style="width:48px;text-align:center;">Qtd</th>
               <th class="num" style="width:92px;">Subtotal</th>
               <th class="no-print" style="width:74px;text-align:right;">Ações</th>
@@ -1011,8 +1054,8 @@
           <input type="text" inputmode="decimal" class="money-input" id="orcDesc" placeholder="0,00" oninput="renderItens()">
         </div>
         <div class="form-group" style="margin-bottom:0;">
-          <label>Observações / Cuidados (opcional)</label>
-          <input type="text" id="orcObs" placeholder="Ex: Vir sem maquiagem, pele sensível">
+          <label>Observações / Detalhes (opcional)</label>
+          <input type="text" id="orcObs" placeholder="Ex: Esmalte vermelho, formato amendoado, cutícula sensível">
         </div>
       </div>
 
@@ -1088,7 +1131,7 @@
           <thead>
             <tr>
               <th>Data / Hora</th>
-              <th>Cliente / Procedimento</th>
+              <th>Cliente / Serviço</th>
               <th class="num">Valor</th>
             </tr>
           </thead>
@@ -1126,8 +1169,8 @@
         </div>
       </div>
       <div class="form-group">
-        <label>Ficha / Observações da Cliente (Alergias, tipo de pele, preferências)</label>
-        <input type="text" id="cadCliObs" placeholder="Ex: Pele mista, alergia a ácido glicólico, prefere manhã">
+        <label>Ficha / Preferências da Cliente (Cores favoritas, formato da unha, alergias)</label>
+        <input type="text" id="cadCliObs" placeholder="Ex: Gosta de formato bailarina, alergia a acetona comum">
       </div>
       <button class="btn btn-accent" style="width:100%;" id="btnSalvarCliente" onclick="salvarClienteManual()">+ Salvar Cliente</button>
     </div>
@@ -1145,7 +1188,7 @@
             <tr>
               <th>Cliente / Ficha</th>
               <th>Local</th>
-              <th style="text-align:center;width:54px;">Sessões</th>
+              <th style="text-align:center;width:54px;">Visitas</th>
               <th style="width:105px;text-align:right;">Ações</th>
             </tr>
           </thead>
@@ -1155,13 +1198,13 @@
     </div>
   </div>
 
-  <!-- ==================== ABA PROCEDIMENTOS ==================== -->
+  <!-- ==================== ABA SERVIÇOS (MANICURE E PEDICURE) ==================== -->
   <div id="view-produtos" class="view">
     <div class="card">
-      <div class="card-title">Cadastrar Novo Procedimento / Pacote</div>
+      <div class="card-title">Cadastrar Novo Serviço de Manicure / Pedicure</div>
       <div class="form-group">
-        <label>Nome do Procedimento</label>
-        <input type="text" id="cadProdNome" placeholder="Ex: Limpeza de Pele Profunda">
+        <label>Nome do Serviço</label>
+        <input type="text" id="cadProdNome" placeholder="Ex: Pé e Mão + Francesinha">
       </div>
       <div class="grid-2">
         <div class="form-group">
@@ -1169,20 +1212,20 @@
           <input type="text" inputmode="decimal" class="money-input" id="cadProdVal" placeholder="0,00">
         </div>
         <div class="form-group">
-          <label>Custo de Produtos (R$)</label>
+          <label>Custo de Material (R$)</label>
           <input type="text" inputmode="decimal" class="money-input" id="cadProdCusto" placeholder="0,00">
         </div>
       </div>
-      <button class="btn btn-accent" style="width:100%;" onclick="cadastrarProduto()">+ Salvar Procedimento</button>
+      <button class="btn btn-accent" style="width:100%;" onclick="cadastrarProduto()">+ Salvar Serviço</button>
     </div>
 
     <div class="card">
-      <div class="card-title">Tabela de Procedimentos</div>
+      <div class="card-title">Tabela de Manicure e Pedicure</div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Procedimento</th>
+              <th>Serviço</th>
               <th class="num" style="width:82px;">Valor</th>
               <th class="num" style="width:82px;">Custo</th>
               <th class="num" style="width:82px;">Lucro</th>
@@ -1201,10 +1244,10 @@
       <div class="kpi">
         <div class="kpi-title">Recebidos (+)</div>
         <div class="kpi-val val-pos" id="kpiReceita">R$ 0,00</div>
-        <div class="kpi-sub">Sessões pagas</div>
+        <div class="kpi-sub">Atendimentos pagos</div>
       </div>
       <div class="kpi">
-        <div class="kpi-title">Produtos / Saídas (-)</div>
+        <div class="kpi-title">Materiais / Saídas (-)</div>
         <div class="kpi-val val-neg" id="kpiDespesa">R$ 0,00</div>
         <div class="kpi-sub">Despesas pagas</div>
       </div>
@@ -1229,7 +1272,7 @@
           <thead>
             <tr>
               <th>Data</th>
-              <th>Cliente / Procedimento</th>
+              <th>Cliente / Serviço</th>
               <th class="num">Valor</th>
               <th style="width:84px;text-align:right;">Ação</th>
             </tr>
@@ -1241,12 +1284,12 @@
 
     <div class="card">
       <div class="card-title">
-        <span>Compra de Dermocosméticos & Materiais</span>
+        <span>Compra de Esmaltes, Géis & Descartáveis</span>
       </div>
       <div class="grid-2">
         <div class="form-group">
-          <label>Produto / Material Comprado</label>
-          <input type="text" id="finDesc" placeholder="Ex: Sérum Vitamina C, Máscara Calmante, Luvas">
+          <label>Material Comprado</label>
+          <input type="text" id="finDesc" placeholder="Ex: Esmaltes, Top Coat, Lixas, Luvas, Acetona">
         </div>
         <div class="form-group">
           <label>Valor Pago (R$)</label>
@@ -1271,7 +1314,7 @@
         <span>Formas de Pagamento / Recebimento</span>
       </div>
       <div style="display:flex;gap:6px;">
-        <input type="text" id="novaFormaPagInput" placeholder="Ex: Pix, Cartão Crédito 2x, Dinheiro, Link...">
+        <input type="text" id="novaFormaPagInput" placeholder="Ex: Pix, Cartão Crédito, Dinheiro, Link...">
         <button class="btn btn-accent" style="white-space:nowrap;" onclick="adicionarFormaPagamento()">+ Adicionar</button>
       </div>
       <div class="pay-tag-list" id="listaFormasPagamentoChips"></div>
@@ -1346,6 +1389,86 @@
     </div>
   </div>
 
+  <!-- ==================== ABA TUTORIAL ==================== -->
+  <div id="view-tutorial" class="view">
+    <div class="card">
+      <div class="card-title">
+        <span>📖 Guia Rápido de Uso do Aplicativo</span>
+      </div>
+
+      <div class="tut-step">
+        <div class="tut-step-header">
+          <span class="tut-num">1</span>
+          <span class="tut-title">Instalar no Celular ou Computador</span>
+        </div>
+        <div class="tut-desc">
+          Toque no botão <strong>📲 Instalar App</strong> no topo da tela (ou abra o menu <strong>⋮</strong> do Google Chrome e escolha <strong>"Instalar aplicativo"</strong>). Ele cria um ícone direto na sua tela inicial e abre em tela cheia, sem barra de navegador.
+        </div>
+      </div>
+
+      <div class="tut-step">
+        <div class="tut-step-header">
+          <span class="tut-num">2</span>
+          <span class="tut-title">Agendar Cliente ou Fazer Orçamento</span>
+        </div>
+        <div class="tut-desc">
+          Na aba <strong>Agendar / Orçar</strong>:
+          <br>• Digite o nome e WhatsApp da cliente (ou escolha uma já salva).
+          <br>• Escolha a <strong>Data</strong> e o <strong>Horário</strong>.
+          <br>• Toque nos botões rápidos dos serviços (ex: <em>Pé e Mão Tradicional</em>, <em>Esmaltação em Gel</em>) para somar automático.
+          <br>• Toque em <strong>✓ Confirmar Horário</strong> para reservar a vaga na agenda e escolher se ela já pagou ou vai pagar no dia (<strong>A Receber</strong>).
+        </div>
+      </div>
+
+      <div class="tut-step">
+        <div class="tut-step-header">
+          <span class="tut-num">3</span>
+          <span class="tut-title">Enviar Orçamento / Comprovante pelo WhatsApp</span>
+        </div>
+        <div class="tut-desc">
+          Com os serviços escolhidos, toque no botão verde <strong>✨ Gerar Comprovante / Orçamento (WhatsApp)</strong> e depois em <strong>📲 Enviar Imagem no WhatsApp da Cliente</strong>. O sistema monta um cartão bonito com os valores prontos para envio.
+        </div>
+      </div>
+
+      <div class="tut-step">
+        <div class="tut-step-header">
+          <span class="tut-num">4</span>
+          <span class="tut-title">Postar Horários Disponíveis nos Stories (Instagram / WhatsApp)</span>
+        </div>
+        <div class="tut-desc">
+          Vá na aba <strong>Agenda & Stories</strong>:
+          <br>• Os horários confirmados aparecem marcados em destaque.
+          <br>• Se quiser fechar algum horário pessoal, basta tocar em cima de <strong>Livre</strong> para mudar para <strong>Fechado</strong>.
+          <br>• Toque no botão <strong>📸 Post Horários Livres (Insta / WhatsApp)</strong> para gerar automaticamente uma imagem vertical elegante listando apenas os horários vagos da semana, pronta para postar nos Stories!
+        </div>
+      </div>
+
+      <div class="tut-step">
+        <div class="tut-step-header">
+          <span class="tut-num">5</span>
+          <span class="tut-title">Controlar o Caixa, A Receber e Compras de Materiais</span>
+        </div>
+        <div class="tut-desc">
+          Na aba <strong>Caixa</strong>:
+          <br>• Em <strong>Valores a Receber</strong> ficam as clientes agendadas que ainda vão pagar no dia. Quando ela pagar, toque em <strong>Receber</strong> e escolha a forma (Pix, Dinheiro, Cartão).
+          <br>• Registre suas compras de esmaltes, géis, lixas e descartáveis em <strong>Compra de Esmaltes, Géis & Descartáveis</strong> para saber seu lucro real no mês.
+        </div>
+      </div>
+
+      <div class="tut-step">
+        <div class="tut-step-header">
+          <span class="tut-num">6</span>
+          <span class="tut-title">Cadastrar Clientes e Tabela de Preços</span>
+        </div>
+        <div class="tut-desc">
+          • Na aba <strong>Serviços</strong>, você pode editar os preços existentes ou adicionar novos serviços de manicure e pedicure.
+          <br>• Na aba <strong>Clientes</strong>, toda cliente atendida é salva automaticamente e você pode anotar preferências (ex: formato da unha, cores favoritas ou alergias).
+          <br>• Use o botão <strong>Rosé / Claro / Dourado</strong> no topo direito para trocar a cor do aplicativo quando quiser.
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -1353,29 +1476,31 @@
   // 1. PERSONALIZAÇÃO DA CLIENTE (ALTERE APENAS ESTES DADOS QUANDO ELA ENVIAR)
   // =========================================================================
   const CONFIG_CLINICA = {
-    nome: "Studio - Estética (Teste)",
-    sigla: "SB",
-    slogan: "Realçando a sua beleza natural",
+    nome: "Manicure - Agenda (testes)",
+    sigla: "MA",
+    slogan: "Unhas impecáveis e cuidado especial",
     whatsapp: "(11) 99999-9999",
-    instagram: "@Teste",
+    instagram: "@manicureagenda",
     temaInicial: "rose-dark", // Opções: "rose-dark", "rose-clean", "champagne"
     horarios: [
       "08:00", "09:00", "10:00", "11:00",
       "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"
     ],
     procedimentosIniciais: [
-      { desc: "Limpeza de Pele Profunda", val: 140, custo: 20 },
-      { desc: "Drenagem Linfática", val: 110, custo: 10 },
-      { desc: "Massagem Modeladora", val: 120, custo: 12 },
-      { desc: "Design de Sobrancelhas", val: 55, custo: 5 },
-      { desc: "Design + Henna", val: 70, custo: 8 },
-      { desc: "Revitalização Facial", val: 130, custo: 18 },
-      { desc: "Peeling de Diamante", val: 150, custo: 22 },
-      { desc: "Spa dos Lábios (Hidragloss)", val: 120, custo: 15 }
+      { desc: "Pé e Mão Tradicional", val: 65, custo: 8 },
+      { desc: "Manicure Tradicional (Mão)", val: 35, custo: 4 },
+      { desc: "Pedicure Tradicional (Pé)", val: 40, custo: 5 },
+      { desc: "Esmaltação em Gel (Mão)", val: 85, custo: 12 },
+      { desc: "Esmaltação em Gel (Pé)", val: 90, custo: 12 },
+      { desc: "Alongamento em Fibra / Gel", val: 160, custo: 28 },
+      { desc: "Manutenção de Alongamento", val: 110, custo: 18 },
+      { desc: "Spa dos Pés + Pedicure", val: 75, custo: 12 },
+      { desc: "Francesinha / Nail Art", val: 15, custo: 2 },
+      { desc: "Remoção de Gel / Alongamento", val: 45, custo: 6 }
     ],
     // Cole abaixo a URL do novo projeto Firebase criado exclusivamente para esta cliente:
     firebaseUrl: "https://SEU-PROJETO-ESTETICA-default-rtdb.firebaseio.com",
-    firebaseNode: "clinica_estetica_unica"
+    firebaseNode: "manicure_agenda_unica"
   };
 
   // Aplica identidade da clínica na interface imediatamente
@@ -1440,7 +1565,7 @@
 
     ctx.fillStyle = '#fbbf24';
     ctx.font = `700 ${Math.round(r * 0.16)}px -apple-system, sans-serif`;
-    ctx.fillText('ESTÉTICA', cx, cy + r * 0.48);
+    ctx.fillText('MANICURE', cx, cy + r * 0.48);
 
     return c.toDataURL('image/png');
   }
@@ -1488,7 +1613,7 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const swCode = `
-        const CACHE_NAME = 'estetica-pwa-v1';
+        const CACHE_NAME = 'manicure-pwa-v1';
         self.addEventListener('install', (event) => { self.skipWaiting(); });
         self.addEventListener('activate', (event) => { event.waitUntil(self.clients.claim()); });
         self.addEventListener('fetch', (event) => {
@@ -1627,7 +1752,7 @@
     document.documentElement.setAttribute('data-theme', tema.id);
     const labelEl = document.getElementById('themeNameLabel');
     if (labelEl) labelEl.textContent = tema.nome;
-    localStorage.setItem('estetica_theme', tema.id);
+    localStorage.setItem('manicure_theme', tema.id);
   }
 
   function alternarTema() {
@@ -1639,7 +1764,7 @@
   }
 
   (function initTemaSalvo() {
-    const salvo = localStorage.getItem('estetica_theme') || CONFIG_CLINICA.temaInicial;
+    const salvo = localStorage.getItem('manicure_theme') || CONFIG_CLINICA.temaInicial;
     const foundIdx = TEMAS_DISPONIVEIS.findIndex(t => t.id === salvo);
     aplicarTema(foundIdx >= 0 ? foundIdx : 0);
   })();
@@ -1699,7 +1824,7 @@
 
     listEl.innerHTML = lista.map((n, idx) => {
       const isLembrete = n.tipo === 'lembrete';
-      const titulo = isLembrete ? `⏰ ${n.titulo || 'Atendimento Próximo'}` : '✨ Horário Confirmado';
+      const titulo = isLembrete ? `⏰ ${n.titulo || 'Atendimento Próximo'}` : '💅 Horário Confirmado';
       const corTitulo = isLembrete ? 'var(--amber)' : 'var(--accent)';
       return `
         <div class="notif-item" onclick="abrirNotificacao(${idx})">
@@ -1747,13 +1872,13 @@
   }
 
   function getLembretesVistos() {
-    try { return JSON.parse(localStorage.getItem('estetica_lembretes_vistos') || '{}'); } catch (e) { return {}; }
+    try { return JSON.parse(localStorage.getItem('manicure_lembretes_vistos') || '{}'); } catch (e) { return {}; }
   }
 
   function salvarLembreteVisto(chave) {
     const vistos = getLembretesVistos();
     vistos[chave] = Date.now();
-    localStorage.setItem('estetica_lembretes_vistos', JSON.stringify(vistos));
+    localStorage.setItem('manicure_lembretes_vistos', JSON.stringify(vistos));
   }
 
   async function verificarLembretesAgendados(salvarNoBanco = true) {
@@ -1765,8 +1890,8 @@
     let adicionou = false;
 
     const estagios = [
-      { id: '24h', maxMin: 24 * 60, minMin: 120, label: 'Sessão em menos de 24h' },
-      { id: '2h',  maxMin: 120,     minMin: 30,  label: 'Sessão em menos de 2h' },
+      { id: '24h', maxMin: 24 * 60, minMin: 120, label: 'Atendimento em menos de 24h' },
+      { id: '2h',  maxMin: 120,     minMin: 30,  label: 'Atendimento em menos de 2h' },
       { id: '30m', maxMin: 30,      minMin: -15, label: 'Cliente chegando agora!' }
     ];
 
@@ -1790,9 +1915,9 @@
       let tempoTexto = estagio.label;
       if (diffMin >= 60) {
         const horasRest = Math.round(diffMin / 60);
-        tempoTexto = horasRest === 1 ? 'Falta 1 hora para a sessão' : `Faltam ${horasRest}h para a sessão`;
+        tempoTexto = horasRest === 1 ? 'Falta 1 hora para o horário' : `Faltam ${horasRest}h para o horário`;
       } else if (diffMin > 1) {
-        tempoTexto = `Faltam ${Math.ceil(diffMin)} min para a sessão`;
+        tempoTexto = `Faltam ${Math.ceil(diffMin)} min para o horário`;
       } else {
         tempoTexto = 'Atendimento agendado para agora!';
       }
@@ -2019,7 +2144,7 @@
     const tc = getTemaCanvas();
 
     const scale = 2;
-    const width = 540; // Proporção vertical ideal para Stories / WhatsApp
+    const width = 540;
     const pad = 24;
     const innerW = width - pad * 2;
     const headerH = 126;
@@ -2033,7 +2158,6 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
-    // Fundo elegante com brilho suave
     ctx.fillStyle = tc.bg;
     ctx.fillRect(0, 0, width, height);
 
@@ -2043,18 +2167,16 @@
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
-    // Moldura externa delicada
     roundRect(ctx, 12, 12, width - 24, height - 24, 20);
     ctx.strokeStyle = tc.border;
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Cabeçalho da Clínica
     drawMonogramBadge(ctx, width / 2, pad + 32, 28, tc.accent, tc.cardBg);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = tc.accent;
-    ctx.font = '800 21px Georgia, serif';
+    ctx.font = '800 20px Georgia, serif';
     ctx.fillText(CONFIG_CLINICA.nome.toUpperCase(), width / 2, pad + 82);
 
     const iniStr = fmtDataBR(toISODate(dias[0]));
@@ -2079,7 +2201,6 @@
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Coluna do Dia
       ctx.textAlign = 'left';
       ctx.fillStyle = tc.accent;
       ctx.font = '900 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -2089,12 +2210,11 @@
       ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(diaNum, pad + 14, y + 50);
 
-      // Pílulas de horários livres
       const startX = pad + 86;
       if (livres.length === 0) {
         ctx.fillStyle = tc.muted;
         ctx.font = 'italic 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-        ctx.fillText('Agenda completa neste dia ✨', startX, y + 40);
+        ctx.fillText('Agenda completa neste dia 💅', startX, y + 40);
       } else {
         let pillX = startX;
         let pillY = y + 13;
@@ -2125,7 +2245,6 @@
       y += dayCardH + gap;
     });
 
-    // Rodapé com CTA para agendamento
     ctx.textAlign = 'center';
     ctx.fillStyle = tc.accent;
     ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -2150,7 +2269,7 @@
           await navigator.share({
             files: [file],
             title: `Horários Disponíveis - ${CONFIG_CLINICA.nome}`,
-            text: `✨ Confira nossos horários disponíveis da semana (${iniStr} a ${fimStr})! Agende o seu:`
+            text: `💅 Confira nossos horários disponíveis da semana (${iniStr} a ${fimStr})! Agende o seu:`
           });
           return;
         } catch (err) {
@@ -2158,7 +2277,6 @@
         }
       }
 
-      // Fallback para computador: baixa a imagem automaticamente para postar no Instagram/WhatsApp Web
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = fileName;
@@ -2263,7 +2381,7 @@
             ${c.obs ? `<br><span style="font-size:0.7rem;color:var(--muted);">📝 ${c.obs}</span>` : ''}
           </td>
           <td style="font-size:0.76rem;color:var(--text-soft);">
-            ${c.cidade || c.end || '<span style="color:var(--muted);">Studio</span>'}
+            ${c.cidade || c.end || '<span style="color:var(--muted);">Espaço</span>'}
           </td>
           <td style="text-align:center;font-weight:800;">${qtdServicos}</td>
           <td style="text-align:right;white-space:nowrap;">
@@ -2357,7 +2475,7 @@
     await syncSave();
   }
 
-  // ==================== PROCEDIMENTOS (CATÁLOGO + CHIPS RÁPIDOS) ====================
+  // ==================== SERVIÇOS (CATÁLOGO + CHIPS RÁPIDOS) ====================
   let editandoProdIdx = null;
 
   function adicionarProcedimentoPorIndice(idx) {
@@ -2380,7 +2498,6 @@
   function renderProdutos() {
     const lista = dbData.atalhos || [];
 
-    // Chips rápidos na aba principal
     const chipsContainer = document.getElementById('quickProcedimentosChips');
     if (chipsContainer) {
       chipsContainer.innerHTML = lista.slice(0, 6).map((p, idx) => `
@@ -2396,7 +2513,7 @@
 
     const tbody = document.getElementById('prodTableBody');
     if (lista.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px;">Nenhum procedimento cadastrado.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px;">Nenhum serviço cadastrado.</td></tr>';
       return;
     }
     tbody.innerHTML = lista.map((p, idx) => {
@@ -2441,13 +2558,13 @@
     const desc = document.getElementById('cadProdNome').value.trim();
     const val = parseMoedaBR(document.getElementById('cadProdVal').value);
     const custo = parseMoedaBR(document.getElementById('cadProdCusto').value);
-    if (!desc || val <= 0) return alert('Preencha o nome e o valor do procedimento.');
+    if (!desc || val <= 0) return alert('Preencha o nome e o valor do serviço.');
     if (!dbData.atalhos) dbData.atalhos = [];
     if (editandoProdIdx !== null && dbData.atalhos[editandoProdIdx]) {
       dbData.atalhos[editandoProdIdx] = { desc, val, custo };
       editandoProdIdx = null;
       const btn = document.querySelector('#view-produtos .btn-accent');
-      if (btn) btn.textContent = '+ Salvar Procedimento';
+      if (btn) btn.textContent = '+ Salvar Serviço';
     } else {
       dbData.atalhos.push({ desc, val, custo });
     }
@@ -2481,7 +2598,7 @@
 
   function togglePrintMode(enable) {
     if (enable && itensOrcamento.length === 0) {
-      return alert('Adicione pelo menos um procedimento antes de gerar o comprovante.');
+      return alert('Adicione pelo menos um serviço antes de gerar o comprovante.');
     }
     document.body.classList.toggle('print-mode', enable);
     document.getElementById('printDate').textContent = fmtDataBR(document.getElementById('orcData').value);
@@ -2490,7 +2607,7 @@
     const obsBox = document.getElementById('obsPrintBox');
     if (enable && obs) {
       obsBox.style.display = 'block';
-      obsBox.textContent = 'Obs / Cuidados: ' + obs;
+      obsBox.textContent = 'Obs / Detalhes: ' + obs;
     } else {
       obsBox.style.display = 'none';
     }
@@ -2543,7 +2660,7 @@
 
     drawMonogramBadge(ctx, pad + 44, pad + 49, 30, tc.accent, tc.cardBg);
 
-    ctx.font = '800 18px Georgia, serif';
+    ctx.font = '800 17px Georgia, serif';
     ctx.textAlign = 'left';
     ctx.fillStyle = tc.accent;
     ctx.fillText(CONFIG_CLINICA.nome.toUpperCase(), pad + 86, pad + 35);
@@ -2609,9 +2726,9 @@
     ctx.fillStyle = tc.accent;
     ctx.font = '800 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('PROCEDIMENTO', pad + 12, y + 21);
+    ctx.fillText('SERVIÇO', pad + 12, y + 21);
     ctx.textAlign = 'center';
-    ctx.fillText('SESSÕES', width - pad - 125, y + 21);
+    ctx.fillText('QTD', width - pad - 125, y + 21);
     ctx.textAlign = 'right';
     ctx.fillText('SUBTOTAL', width - pad - 12, y + 21);
 
@@ -2628,7 +2745,7 @@
 
       ctx.fillStyle = tc.muted;
       ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(`${fmtMoeda(item.val)} por sessão`, pad + 12, y + 35);
+      ctx.fillText(`${fmtMoeda(item.val)} cada`, pad + 12, y + 35);
 
       ctx.textAlign = 'center';
       ctx.fillStyle = tc.textStrong;
@@ -2709,7 +2826,7 @@
           await navigator.share({
             files: [file],
             title: `Orçamento - ${CONFIG_CLINICA.nome}`,
-            text: `Olá ${nome}! ✨ Segue o orçamento dos seus procedimentos na ${CONFIG_CLINICA.nome}:`
+            text: `Olá ${nome}! 💅 Segue o orçamento dos seus serviços:`
           });
           return;
         } catch (err) {
@@ -2727,7 +2844,7 @@
     const desc = descEl.value.trim();
     const qtd = parseInt(document.getElementById('itemQtd').value) || 1;
     const val = parseMoedaBR(document.getElementById('itemVal').value);
-    if (!desc || val <= 0) return alert('Escolha um procedimento ou preencha o nome e o valor.');
+    if (!desc || val <= 0) return alert('Escolha um serviço ou preencha o nome e o valor.');
     const catMatch = (dbData.atalhos || []).find(p => p.desc.toLowerCase() === desc.toLowerCase());
     const custo = catMatch ? Number(catMatch.custo || 0) : 0;
     itensOrcamento.push({ desc, qtd, val, custo });
@@ -2741,12 +2858,12 @@
     const item = itensOrcamento[idx];
     if (!item) return;
 
-    const novaDesc = prompt('Editar nome do procedimento:', item.desc);
+    const novaDesc = prompt('Editar nome do serviço:', item.desc);
     if (novaDesc === null) return;
     const descLimpa = novaDesc.trim();
     if (!descLimpa) return alert('O nome não pode ficar vazio.');
 
-    const novaQtdStr = prompt('Editar quantidade de sessões:', String(item.qtd));
+    const novaQtdStr = prompt('Editar quantidade:', String(item.qtd));
     if (novaQtdStr === null) return;
     const novaQtd = parseInt(novaQtdStr, 10);
     if (isNaN(novaQtd) || novaQtd <= 0) return alert('Informe uma quantidade válida.');
@@ -2774,11 +2891,11 @@
   function renderItens() {
     const tbody = document.getElementById('orcItensBody');
     if (itensOrcamento.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Toque em um procedimento acima para começar.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Toque em um serviço acima para começar.</td></tr>';
     } else {
       tbody.innerHTML = itensOrcamento.map((item, idx) => `
         <tr>
-          <td><strong>${item.desc}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${fmtMoeda(item.val)} / sessão</span></td>
+          <td><strong>${item.desc}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${fmtMoeda(item.val)} cada</span></td>
           <td style="text-align:center;font-weight:700;">${item.qtd}</td>
           <td class="num">${fmtMoeda(item.qtd * item.val)}</td>
           <td class="no-print" style="text-align:right;white-space:nowrap;">
@@ -2847,7 +2964,7 @@
   }
 
   async function salvarOrcamento(status) {
-    if (itensOrcamento.length === 0) return alert('Adicione pelo menos um procedimento antes de salvar.');
+    if (itensOrcamento.length === 0) return alert('Adicione pelo menos um serviço antes de salvar.');
     const nome = document.getElementById('cliNome').value.trim() || 'Cliente Avulsa';
     const tel = document.getElementById('cliTel').value.trim();
     const end = document.getElementById('cliEnd').value.trim();
@@ -2906,7 +3023,7 @@
         categoria: 'recebimento',
         formaPagamento: formaRecebimento,
         data,
-        desc: `Sessão: ${nome} (${itensOrcamento.map(i => i.desc).join(', ')})`,
+        desc: `Atendimento: ${nome} (${itensOrcamento.map(i => i.desc).join(', ')})`,
         valor: total
       };
     } else {
@@ -2951,7 +3068,7 @@
         categoria: 'recebimento',
         formaPagamento: pagInfo.formaPagamento,
         data: o.data,
-        desc: `Sessão: ${o.nome} (${(o.itens || []).map(i => i.desc).join(', ')})`,
+        desc: `Atendimento: ${o.nome} (${(o.itens || []).map(i => i.desc).join(', ')})`,
         valor: o.total
       };
     } else {
@@ -2982,7 +3099,7 @@
       categoria: 'recebimento',
       formaPagamento: formaRecebimento,
       data: hojeISO(),
-      desc: `Sessão: ${o.nome} (${(o.itens || []).map(i => i.desc).join(', ')})`,
+      desc: `Atendimento: ${o.nome} (${(o.itens || []).map(i => i.desc).join(', ')})`,
       valor: o.total
     };
 
@@ -3064,7 +3181,7 @@
     const formaPagamento = document.getElementById('finFormaPag').value || getFormasPagamento()[0] || 'Pix';
     const data = document.getElementById('finData').value || hojeISO();
 
-    if (!desc || valor <= 0) return alert('Informe o produto comprado e o valor.');
+    if (!desc || valor <= 0) return alert('Informe o material comprado e o valor.');
 
     const id = 'fin_' + Date.now();
     dbData.lancamentos[id] = { id, tipo: 'despesa', categoria: 'mercadoria', formaPagamento, data, desc: `Compra: ${desc}`, valor };
@@ -3231,7 +3348,7 @@
       <tr>
         <td>
           <strong>${o.nome}</strong><br>
-          <span style="font-size:0.75rem;color:var(--muted);">${fmtDataBR(o.data)} às ${o.hora || '09:00'} • ${(o.itens || []).length} proc.</span>
+          <span style="font-size:0.75rem;color:var(--muted);">${fmtDataBR(o.data)} às ${o.hora || '09:00'} • ${(o.itens || []).length} serv.</span>
           ${pagChip}
         </td>
         <td>
@@ -3282,7 +3399,7 @@
   }
 
   // ==================== FIREBASE REST SYNC (NÓ ÚNICO TRAVADO) ====================
-  const STORAGE_KEY_LOCAL = `estetica_data_${CONFIG_CLINICA.firebaseNode}`;
+  const STORAGE_KEY_LOCAL = `manicure_data_${CONFIG_CLINICA.firebaseNode}`;
 
   async function syncLoad() {
     const local = localStorage.getItem(STORAGE_KEY_LOCAL);
