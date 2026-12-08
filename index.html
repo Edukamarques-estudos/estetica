@@ -110,6 +110,62 @@
       padding-bottom: calc(28px + env(safe-area-inset-bottom));
     }
 
+    /* Modal Customizado ("O Administrador") */
+    .custom-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(3px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .custom-modal-backdrop.open { display: flex; }
+    .custom-modal-box {
+      background: var(--card);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 400px;
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      animation: modalPop 0.16s ease-out;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .custom-modal-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .custom-modal-msg {
+      font-size: 0.88rem;
+      color: var(--text-strong);
+      white-space: pre-line;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .custom-modal-input {
+      margin-bottom: 14px;
+    }
+    .custom-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
     /* Header Mobile-First */
     header {
       background: var(--card);
@@ -892,6 +948,22 @@
 </head>
 <body>
 
+<!-- Modal Customizado ("O Administrador") -->
+<div id="customModalBackdrop" class="custom-modal-backdrop">
+  <div class="custom-modal-box">
+    <div class="custom-modal-header">
+      <span>🛡️</span>
+      <span id="customModalTitle">O Administrador</span>
+    </div>
+    <div id="customModalMsg" class="custom-modal-msg"></div>
+    <input type="text" id="customModalInput" class="custom-modal-input" style="display:none;">
+    <div class="custom-modal-actions">
+      <button type="button" id="customModalCancel" class="btn btn-outline">Cancelar</button>
+      <button type="button" id="customModalOk" class="btn btn-accent">OK</button>
+    </div>
+  </div>
+</div>
+
 <header>
   <div class="brand">
     <div class="brand-monogram" id="headerMonogram">MA</div>
@@ -1473,6 +1545,51 @@
 
 <script>
   // =========================================================================
+  // 0. DIÁLOGO CUSTOMIZADO ("O ADMINISTRADOR") - SEM EXIBIR URL DO NAVEGADOR
+  // =========================================================================
+  function appDialog({ tipo = 'alert', mensagem = '', valorPadrao = '', titulo = 'O Administrador' }) {
+    return new Promise((resolve) => {
+      const backdrop = document.getElementById('customModalBackdrop');
+      const titleEl = document.getElementById('customModalTitle');
+      const msgEl = document.getElementById('customModalMsg');
+      const inputEl = document.getElementById('customModalInput');
+      const btnOk = document.getElementById('customModalOk');
+      const btnCancel = document.getElementById('customModalCancel');
+
+      titleEl.textContent = titulo;
+      msgEl.textContent = mensagem;
+
+      if (tipo === 'prompt') {
+        inputEl.style.display = 'block';
+        inputEl.value = valorPadrao;
+      } else {
+        inputEl.style.display = 'none';
+        inputEl.value = '';
+      }
+
+      btnCancel.style.display = tipo === 'alert' ? 'none' : 'inline-flex';
+      backdrop.classList.add('open');
+
+      if (tipo === 'prompt') setTimeout(() => inputEl.focus(), 50);
+
+      const fechar = (resultado) => {
+        backdrop.classList.remove('open');
+        btnOk.onclick = null;
+        btnCancel.onclick = null;
+        inputEl.onkeydown = null;
+        resolve(resultado);
+      };
+
+      btnOk.onclick = () => fechar(tipo === 'prompt' ? inputEl.value : true);
+      btnCancel.onclick = () => fechar(tipo === 'prompt' ? null : false);
+      inputEl.onkeydown = (e) => {
+        if (e.key === 'Enter') btnOk.click();
+        if (e.key === 'Escape') btnCancel.click();
+      };
+    });
+  }
+
+  // =========================================================================
   // 1. PERSONALIZAÇÃO DA CLIENTE (ALTERE APENAS ESTES DADOS QUANDO ELA ENVIAR)
   // =========================================================================
   const CONFIG_CLINICA = {
@@ -1503,7 +1620,7 @@
     firebaseNode: "manicure_agenda_unica"
   };
 
-  // Aplica identidade da clínica na interface imediatamente
+  // Aplica identidade na interface imediatamente
   (function aplicarIdentidadeClinica() {
     document.title = `${CONFIG_CLINICA.nome} • Agendamentos, Orçamentos & Caixa`;
     document.getElementById('headerMonogram').textContent = CONFIG_CLINICA.sigla;
@@ -1661,7 +1778,7 @@
   async function instalarAplicativo() {
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (isStandalone) {
-      alert(`O aplicativo ${CONFIG_CLINICA.nome} já está instalado e rodando em tela cheia!`);
+      await appDialog({ tipo: 'alert', mensagem: `O aplicativo ${CONFIG_CLINICA.nome} já está instalado e rodando em tela cheia!` });
       return;
     }
 
@@ -1674,9 +1791,9 @@
 
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isIOS) {
-      alert('Para instalar como Aplicativo no iPhone/iPad:\n\n1. Abra este link no navegador Safari.\n2. Toque no ícone Compartilhar (quadrado com seta para cima).\n3. Toque em "Adicionar à Tela de Início".');
+      await appDialog({ tipo: 'alert', mensagem: 'Para instalar como Aplicativo no iPhone/iPad:\n\n1. Abra este link no navegador Safari.\n2. Toque no ícone Compartilhar (quadrado com seta para cima).\n3. Toque em "Adicionar à Tela de Início".' });
     } else {
-      alert('Para instalar como Aplicativo (sem barra do navegador):\n\n1. Abra este link no Google Chrome ou Edge.\n2. Toque no menu (⋮) no canto superior direito.\n3. Selecione "Instalar aplicativo" (no computador, o ícone de instalação também aparece na barra de endereço).');
+      await appDialog({ tipo: 'alert', mensagem: 'Para instalar como Aplicativo (sem barra do navegador):\n\n1. Abra este link no Google Chrome ou Edge.\n2. Toque no menu (⋮) no canto superior direito.\n3. Selecione "Instalar aplicativo" (no computador, o ícone de instalação também aparece na barra de endereço).' });
     }
   }
 
@@ -2455,7 +2572,10 @@
     const cidade = document.getElementById('cadCliCidade').value.trim();
     const obs = document.getElementById('cadCliObs').value.trim();
 
-    if (!nome) return alert('Informe o nome da cliente.');
+    if (!nome) {
+      await appDialog({ tipo: 'alert', mensagem: 'Informe o nome da cliente.' });
+      return;
+    }
     if (!dbData.clientes || Array.isArray(dbData.clientes)) dbData.clientes = {};
 
     const id = editandoClienteId || normalizarChaveCliente(nome, tel);
@@ -2469,7 +2589,7 @@
   async function excluirCliente(id) {
     const c = (dbData.clientes || {})[id];
     if (!c) return;
-    if (!confirm(`Remover "${c.nome}" da lista de clientes?`)) return;
+    if (!(await appDialog({ tipo: 'confirm', mensagem: `Remover "${c.nome}" da lista de clientes?` }))) return;
     delete dbData.clientes[id];
     renderClientes();
     await syncSave();
@@ -2558,7 +2678,10 @@
     const desc = document.getElementById('cadProdNome').value.trim();
     const val = parseMoedaBR(document.getElementById('cadProdVal').value);
     const custo = parseMoedaBR(document.getElementById('cadProdCusto').value);
-    if (!desc || val <= 0) return alert('Preencha o nome e o valor do serviço.');
+    if (!desc || val <= 0) {
+      await appDialog({ tipo: 'alert', mensagem: 'Preencha o nome e o valor do serviço.' });
+      return;
+    }
     if (!dbData.atalhos) dbData.atalhos = [];
     if (editandoProdIdx !== null && dbData.atalhos[editandoProdIdx]) {
       dbData.atalhos[editandoProdIdx] = { desc, val, custo };
@@ -2577,7 +2700,7 @@
 
   async function removerProduto(idx) {
     const item = dbData.atalhos[idx];
-    if (!confirm(`Apagar "${item.desc}" da tabela?`)) return;
+    if (!(await appDialog({ tipo: 'confirm', mensagem: `Apagar "${item.desc}" da tabela?` }))) return;
     dbData.atalhos.splice(idx, 1);
     renderProdutos();
     await syncSave();
@@ -2596,9 +2719,10 @@
     if (tab === 'historico') renderHistorico();
   }
 
-  function togglePrintMode(enable) {
+  async function togglePrintMode(enable) {
     if (enable && itensOrcamento.length === 0) {
-      return alert('Adicione pelo menos um serviço antes de gerar o comprovante.');
+      await appDialog({ tipo: 'alert', mensagem: 'Adicione pelo menos um serviço antes de gerar o comprovante.' });
+      return;
     }
     document.body.classList.toggle('print-mode', enable);
     document.getElementById('printDate').textContent = fmtDataBR(document.getElementById('orcData').value);
@@ -2839,12 +2963,15 @@
   }
 
   // ==================== ORÇAMENTO / AGENDAMENTO ====================
-  function addItem() {
+  async function addItem() {
     const descEl = document.getElementById('itemDesc');
     const desc = descEl.value.trim();
     const qtd = parseInt(document.getElementById('itemQtd').value) || 1;
     const val = parseMoedaBR(document.getElementById('itemVal').value);
-    if (!desc || val <= 0) return alert('Escolha um serviço ou preencha o nome e o valor.');
+    if (!desc || val <= 0) {
+      await appDialog({ tipo: 'alert', mensagem: 'Escolha um serviço ou preencha o nome e o valor.' });
+      return;
+    }
     const catMatch = (dbData.atalhos || []).find(p => p.desc.toLowerCase() === desc.toLowerCase());
     const custo = catMatch ? Number(catMatch.custo || 0) : 0;
     itensOrcamento.push({ desc, qtd, val, custo });
@@ -2854,24 +2981,33 @@
     renderItens();
   }
 
-  function editarItemOrcamento(idx) {
+  async function editarItemOrcamento(idx) {
     const item = itensOrcamento[idx];
     if (!item) return;
 
-    const novaDesc = prompt('Editar nome do serviço:', item.desc);
+    const novaDesc = await appDialog({ tipo: 'prompt', mensagem: 'Editar nome do serviço:', valorPadrao: item.desc });
     if (novaDesc === null) return;
     const descLimpa = novaDesc.trim();
-    if (!descLimpa) return alert('O nome não pode ficar vazio.');
+    if (!descLimpa) {
+      await appDialog({ tipo: 'alert', mensagem: 'O nome não pode ficar vazio.' });
+      return;
+    }
 
-    const novaQtdStr = prompt('Editar quantidade:', String(item.qtd));
+    const novaQtdStr = await appDialog({ tipo: 'prompt', mensagem: 'Editar quantidade:', valorPadrao: String(item.qtd) });
     if (novaQtdStr === null) return;
     const novaQtd = parseInt(novaQtdStr, 10);
-    if (isNaN(novaQtd) || novaQtd <= 0) return alert('Informe uma quantidade válida.');
+    if (isNaN(novaQtd) || novaQtd <= 0) {
+      await appDialog({ tipo: 'alert', mensagem: 'Informe uma quantidade válida.' });
+      return;
+    }
 
-    const novoValStr = prompt('Editar valor unitário (R$):', fmtDecimalBR(item.val));
+    const novoValStr = await appDialog({ tipo: 'prompt', mensagem: 'Editar valor unitário (R$):', valorPadrao: fmtDecimalBR(item.val) });
     if (novoValStr === null) return;
     const novoVal = parseMoedaBR(novoValStr);
-    if (novoVal <= 0) return alert('Informe um valor válido.');
+    if (novoVal <= 0) {
+      await appDialog({ tipo: 'alert', mensagem: 'Informe um valor válido.' });
+      return;
+    }
 
     itensOrcamento[idx] = { ...item, desc: descLimpa, qtd: novaQtd, val: novoVal };
     renderItens();
@@ -2924,7 +3060,7 @@
     renderItens();
   }
 
-  function perguntarStatusPagamentoAprovacao(formaAtual) {
+  async function perguntarStatusPagamentoAprovacao(formaAtual) {
     const formas = getFormasPagamento();
     const listaNumerada = formas.map((f, i) => `${i + 1} - ${f}`).join('\n');
     const msg =
@@ -2934,7 +3070,7 @@
       `Digite 0 ou o número/nome da forma de pagamento:`;
 
     const padrao = formaAtual ? formaAtual : '0';
-    const resp = prompt(msg, padrao);
+    const resp = await appDialog({ tipo: 'prompt', mensagem: msg, valorPadrao: padrao });
     if (resp === null) return null;
 
     const limpo = resp.trim();
@@ -2950,11 +3086,11 @@
     return { pago: true, formaPagamento: limpo || formas[0] || 'Pix' };
   }
 
-  function escolherFormaRecebimentoPrompt(formaAtual) {
+  async function escolherFormaRecebimentoPrompt(formaAtual) {
     const formas = getFormasPagamento();
     const listaNumerada = formas.map((f, i) => `${i + 1} - ${f}`).join('\n');
     const padrao = formaAtual || formas[0] || 'Pix';
-    const resp = prompt(`Informe a forma de recebimento:\n${listaNumerada}\n\nDigite o número ou o nome:`, padrao);
+    const resp = await appDialog({ tipo: 'prompt', mensagem: `Informe a forma de recebimento:\n${listaNumerada}\n\nDigite o número ou o nome:`, valorPadrao: padrao });
     if (resp === null) return null;
     const limpo = resp.trim();
     if (!limpo) return padrao;
@@ -2964,7 +3100,10 @@
   }
 
   async function salvarOrcamento(status) {
-    if (itensOrcamento.length === 0) return alert('Adicione pelo menos um serviço antes de salvar.');
+    if (itensOrcamento.length === 0) {
+      await appDialog({ tipo: 'alert', mensagem: 'Adicione pelo menos um serviço antes de salvar.' });
+      return;
+    }
     const nome = document.getElementById('cliNome').value.trim() || 'Cliente Avulsa';
     const tel = document.getElementById('cliTel').value.trim();
     const end = document.getElementById('cliEnd').value.trim();
@@ -2977,7 +3116,7 @@
     let pago = false;
     let formaRecebimento = '';
     if (status === 'concluido') {
-      const pagInfo = perguntarStatusPagamentoAprovacao();
+      const pagInfo = await perguntarStatusPagamentoAprovacao();
       if (pagInfo === null) return;
       pago = pagInfo.pago;
       formaRecebimento = pagInfo.formaPagamento;
@@ -3040,11 +3179,14 @@
     renderAgenda();
     renderFinanceiro();
     if (status === 'concluido') {
-      alert(pago
-        ? `Horário CONFIRMADO (${fmtDataBR(data)} às ${hora}) e lançado no CAIXA (${formaRecebimento})!`
-        : `Horário CONFIRMADO (${fmtDataBR(data)} às ${hora}) e lançado em A RECEBER!`);
+      await appDialog({
+        tipo: 'alert',
+        mensagem: pago
+          ? `Horário CONFIRMADO (${fmtDataBR(data)} às ${hora}) e lançado no CAIXA (${formaRecebimento})!`
+          : `Horário CONFIRMADO (${fmtDataBR(data)} às ${hora}) e lançado em A RECEBER!`
+      });
     } else {
-      alert('Orçamento salvo! Ainda não ocupa horário na agenda.');
+      await appDialog({ tipo: 'alert', mensagem: 'Orçamento salvo! Ainda não ocupa horário na agenda.' });
     }
     novoOrcamento();
   }
@@ -3052,7 +3194,7 @@
   async function aprovarOrcamentoHistorico(id) {
     const o = dbData.orcamentos[id];
     if (!o) return;
-    const pagInfo = perguntarStatusPagamentoAprovacao(o.formaPagamento);
+    const pagInfo = await perguntarStatusPagamentoAprovacao(o.formaPagamento);
     if (pagInfo === null) return;
 
     o.status = 'concluido';
@@ -3085,7 +3227,7 @@
   async function darBaixaFuturo(id) {
     const o = dbData.orcamentos[id];
     if (!o) return;
-    const formaRecebimento = escolherFormaRecebimentoPrompt(o.formaPagamento);
+    const formaRecebimento = await escolherFormaRecebimentoPrompt(o.formaPagamento);
     if (formaRecebimento === null) return;
 
     o.pago = true;
@@ -3106,7 +3248,7 @@
     await syncSave();
     renderFinanceiro();
     renderHistorico();
-    alert(`Recebimento de ${fmtMoeda(o.total)} (${o.nome}) confirmado no Caixa!`);
+    await appDialog({ tipo: 'alert', mensagem: `Recebimento de ${fmtMoeda(o.total)} (${o.nome}) confirmado no Caixa!` });
   }
 
   // ==================== CAIXA & FORMAS DE PAGAMENTO ====================
@@ -3157,9 +3299,15 @@
   async function adicionarFormaPagamento() {
     const input = document.getElementById('novaFormaPagInput');
     const nome = input.value.trim();
-    if (!nome) return alert('Digite o nome da forma de pagamento.');
+    if (!nome) {
+      await appDialog({ tipo: 'alert', mensagem: 'Digite o nome da forma de pagamento.' });
+      return;
+    }
     const formas = getFormasPagamento();
-    if (formas.some(f => f.toLowerCase() === nome.toLowerCase())) return alert('Já cadastrada.');
+    if (formas.some(f => f.toLowerCase() === nome.toLowerCase())) {
+      await appDialog({ tipo: 'alert', mensagem: 'Essa forma de pagamento já está cadastrada.' });
+      return;
+    }
     formas.push(nome);
     input.value = '';
     renderFormasPagamento();
@@ -3168,8 +3316,11 @@
 
   async function removerFormaPagamento(idx) {
     const formas = getFormasPagamento();
-    if (formas.length <= 1) return alert('Mantenha pelo menos uma forma de pagamento.');
-    if (!confirm(`Remover "${formas[idx]}"?`)) return;
+    if (formas.length <= 1) {
+      await appDialog({ tipo: 'alert', mensagem: 'Mantenha pelo menos uma forma de pagamento.' });
+      return;
+    }
+    if (!(await appDialog({ tipo: 'confirm', mensagem: `Remover "${formas[idx]}"?` }))) return;
     formas.splice(idx, 1);
     renderFormasPagamento();
     await syncSave();
@@ -3181,7 +3332,10 @@
     const formaPagamento = document.getElementById('finFormaPag').value || getFormasPagamento()[0] || 'Pix';
     const data = document.getElementById('finData').value || hojeISO();
 
-    if (!desc || valor <= 0) return alert('Informe o material comprado e o valor.');
+    if (!desc || valor <= 0) {
+      await appDialog({ tipo: 'alert', mensagem: 'Informe o material comprado e o valor.' });
+      return;
+    }
 
     const id = 'fin_' + Date.now();
     dbData.lancamentos[id] = { id, tipo: 'despesa', categoria: 'mercadoria', formaPagamento, data, desc: `Compra: ${desc}`, valor };
@@ -3196,7 +3350,7 @@
   async function alterarFormaPagamentoLancamento(id) {
     const l = dbData.lancamentos[id];
     if (!l) return;
-    const novaForma = escolherFormaRecebimentoPrompt(l.formaPagamento);
+    const novaForma = await escolherFormaRecebimentoPrompt(l.formaPagamento);
     if (novaForma === null) return;
     l.formaPagamento = novaForma;
     if (id.startsWith('fin_orc_')) {
@@ -3208,7 +3362,7 @@
   }
 
   async function excluirLancamento(id) {
-    if (!confirm('Excluir este registro do caixa?')) return;
+    if (!(await appDialog({ tipo: 'confirm', mensagem: 'Excluir este registro do caixa?' }))) return;
     delete dbData.lancamentos[id];
     if (id.startsWith('fin_orc_')) {
       const orcId = id.replace('fin_', '');
@@ -3385,7 +3539,7 @@
   }
 
   async function excluirOrcamento(id) {
-    if (!confirm('Excluir este registro?')) return;
+    if (!(await appDialog({ tipo: 'confirm', mensagem: 'Excluir este registro?' }))) return;
     delete dbData.orcamentos[id];
     delete dbData.lancamentos['fin_' + id];
     if (Array.isArray(dbData.notificacoes)) {
